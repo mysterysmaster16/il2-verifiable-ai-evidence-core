@@ -41,7 +41,7 @@ network and no staging stack.
 - `packs/` — the generic framework packs (EU AI Act, ISO/IEC 42001, NIST AI
   RMF, IL² scope gate).
 - `tools/` — the doctor, the release gate, and the keygen test.
-- `LICENSE` (Apache-2.0), `NOTICE.md` (attribution + provenance),
+- `LICENSE` (IL² Evaluation License v1.0), `NOTICE.md` (attribution + provenance),
   `MANIFEST.md` (per-file SHA-256s, this file).
 
 Provenance: staged from the sealed 320-file baseline

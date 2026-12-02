@@ -1,4 +1,4 @@
-# IL² Open-Source Core — Notice
+# IL² Verifiable AI Evidence Core — Notice
 
 ## Attribution
 
@@ -9,7 +9,7 @@ replay verification, and the OperatorFailure failure-record schema.
 Author: **David Daniels, Founder & AI Infrastructure & Compliance Engineer,
 Infinite Loop Living Intelligence (IL²).**
 
-Licensed under the Apache License, Version 2.0 (see `LICENSE`).
+Licensed under the IL² Evaluation License v1.0 (see `LICENSE`).
 
 ## Upstream provenance
 

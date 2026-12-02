@@ -22,7 +22,7 @@ c7b884c7afeee08fdc7a458b0dbc4c798c05cdcf81618c3942236127b9e07db1  il2_operator_f
 8eb338a97abaa69d44307cdb037fb4368e804b168eb8cca82c2f790120d55c55  il2_scope.py  # matches sealed 320 manifest
 47be786c816da9c5549d1b05f6cec8e86a616db5afeb462a62464a8fabf35cf2  il2_sidecar_rs/.cargo/config.toml  # matches sealed 320 manifest
 112455d2de7af0f3ef8d62c028915050366764f987dd6f64dd460fdf2f5395e8  il2_sidecar_rs/Cargo.lock  # matches sealed 320 manifest
-5f910df08c73a8a951224129ba1d158c770fcc95cc277efe1cd5b83803f3f404  il2_sidecar_rs/Cargo.toml  # staged-copy edit (kernel drop: doc comments); live hash 421002cd6e0ff2e8096c8f89b6eb16581db6186b6a0e97a5f238f108d7bf40af
+58efc3cd1624d0412de00f73b6857cf4dca3bda8c6541b3cd0979b5c05e4b89a  il2_sidecar_rs/Cargo.toml  # staged-copy edit (kernel drop: doc comments); live hash 421002cd6e0ff2e8096c8f89b6eb16581db6186b6a0e97a5f238f108d7bf40af; license LicenseRef-IL2-Evaluation-1.0 (v0.1.1)
 d7cd36f17321006ca1ae5d5519b4b60632c6383e29538b1d501b217938b60725  il2_sidecar_rs/README.md  # staged-copy edit (kernel drop: prose + kernel section + test count + line-107 status fix); live hash 631cc155a6afce40718d8be9382d1fc2dc76fbf101d5bb997bb7f16e22099941
 9a571513fcb19daafc6cf6a46a4ae4b923e738f99ad185bf6176b41be13065c8  il2_sidecar_rs/build.rs  # matches sealed 320 manifest
 5266e660f2f918d5e8028accdf816acdddbd4ade4156c8ea02d29feac10af2fa  il2_sidecar_rs/examples/of_parity.rs  # matches sealed 320 manifest

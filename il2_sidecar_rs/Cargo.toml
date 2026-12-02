@@ -3,7 +3,7 @@ name = "il2_sidecar"
 version = "0.1.0"
 edition = "2021"
 description = "IL² production sidecar: governance proxy with tamper-evident audit spine"
-license = "MIT OR Apache-2.0"
+license = "LicenseRef-IL2-Evaluation-1.0"
 
 # No dependencies: the config layer is std-only by design.
 # (The contraction kernel is proprietary and is not part of this
