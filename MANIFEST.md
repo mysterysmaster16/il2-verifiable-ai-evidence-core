@@ -78,7 +78,7 @@ db9e49703e33d7d3512b4c36756af3b815db67afa5be68e43a38ab912c5475b5  il2_verify_ui/
 ce5b6b73ab99a56a1de86eacc75af1e09ae69fc4a5f8fceebc3ee060704c11a8  il2_verify_ui/il2_verify_ui_spec.md  # matches sealed 320 manifest
 903858907a6b8f7d8e3cd921a8cee38bcae0b3fbe24ef8af0a908818ac7dca52  il2_verify_ui/package-lock.json  # matches sealed 320 manifest
 be8698e5edfb7018238d94581ff4de60775e34fde6c1720441897c53233e0036  il2_verify_ui/package.json  # matches sealed 320 manifest
-4202451db4e75b4a27866fbbafb43d0eb6c23cc130a4d1b17273b078f334c53d  il2_verify_ui/src/template.html  # synced from live tree (offline badge + IL² Evaluation License badge, v0.1.2); differs from sealed 320 manifest by design; license header added (v0.1.3)
+7bc3523a6b9c7dc8eb076897491c29536aae78380fa25c80e695c61db67370c9  il2_verify_ui/src/template.html  # synced from live tree (offline badge + IL² Evaluation License badge, v0.1.2); differs from sealed 320 manifest by design; license header added (v0.1.3); badge v1.1 (v0.1.4)
 350fb09ef1c62995828006eb8b7423da5a6d771fdfd7eb7c1288ff862ee00457  il2_verify_ui/src/verify_core.js  # matches sealed 320 manifest
 9d16b883662ed2756efd7c9e34e6b007c847f3d80ad8ec577c4ce7fec3fedb2d  il2_verify_ui/test_browser.js  # matches sealed 320 manifest
 93746a5c50d243173b91712214bd5fd11b0c970983a8ba77241b9da302426143  il2_verify_ui/test_bundles/audit_bundle_d2.zip  # matches sealed 320 manifest
