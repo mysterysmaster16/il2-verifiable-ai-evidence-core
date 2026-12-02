@@ -1,4 +1,10 @@
 #!/usr/bin/env python3
+# Copyright (c) 2026 David Martin Daniels d/b/a Infinite Loop Living
+# Intelligence (IL²). All rights reserved. Patent pending.
+# Licensed under the IL² Evaluation License v1.1 (see LICENSE).
+# Evaluation use only. No production use. No AI/ML training.
+# Commercial licensing: mysterysmaster16@gmail.com
+
 """Mock S3 witness backend (test double, 2026-11-18, Item 5;
 SigV4 verification + failure injection + Object Lock flag,
 roadmap 8 D5).

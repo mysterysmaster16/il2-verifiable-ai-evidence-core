@@ -1,4 +1,10 @@
 #!/usr/bin/env python3
+# Copyright (c) 2026 David Martin Daniels d/b/a Infinite Loop Living
+# Intelligence (IL²). All rights reserved. Patent pending.
+# Licensed under the IL² Evaluation License v1.1 (see LICENSE).
+# Evaluation use only. No production use. No AI/ML training.
+# Commercial licensing: mysterysmaster16@gmail.com
+
 """Gap 1 (step 3): gateway-bridge enforcement. When a gateway
 secret is configured, a non-empty X-IL2-Client without a valid
 gateway credential is refused with a GATEWAY_AUTH_REJECTED leaf

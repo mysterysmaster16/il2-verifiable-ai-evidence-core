@@ -1,3 +1,9 @@
+# Copyright (c) 2026 David Martin Daniels d/b/a Infinite Loop Living
+# Intelligence (IL²). All rights reserved. Patent pending.
+# Licensed under the IL² Evaluation License v1.1 (see LICENSE).
+# Evaluation use only. No production use. No AI/ML training.
+# Commercial licensing: mysterysmaster16@gmail.com
+
 """Governance-event witnessing tests (2026-11-18, Item 6): the
 four governance events (QUORUM_REVOCATION, KEY_REVOCATION,
 NODE_ADDED, NODE_REMOVED) as signed witness artifacts with

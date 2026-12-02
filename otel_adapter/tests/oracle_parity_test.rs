@@ -1,3 +1,9 @@
+// Copyright (c) 2026 David Martin Daniels d/b/a Infinite Loop Living
+// Intelligence (IL²). All rights reserved. Patent pending.
+// Licensed under the IL² Evaluation License v1.1 (see LICENSE).
+// Evaluation use only. No production use. No AI/ML training.
+// Commercial licensing: mysterysmaster16@gmail.com
+
 // Partner-supplied Rust parity integration test, TIGHTENED to the real
 // sidecar (Muse, 2026-11-28) from the SQLite-aware reference copy.
 // Supersedes the JSONL version (archived as oracle_parity_test_jsonl_v1.rs).

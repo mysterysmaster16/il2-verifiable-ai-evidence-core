@@ -1,3 +1,9 @@
+# Copyright (c) 2026 David Martin Daniels d/b/a Infinite Loop Living
+# Intelligence (IL²). All rights reserved. Patent pending.
+# Licensed under the IL² Evaluation License v1.1 (see LICENSE).
+# Evaluation use only. No production use. No AI/ML training.
+# Commercial licensing: mysterysmaster16@gmail.com
+
 """Tests for the real RFC 3161 timestamp client (il2_anchoring.py).
 
 The mock TSA is a local HTTP server that mints responses with

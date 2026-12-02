@@ -1,3 +1,9 @@
+# Copyright (c) 2026 David Martin Daniels d/b/a Infinite Loop Living
+# Intelligence (IL²). All rights reserved. Patent pending.
+# Licensed under the IL² Evaluation License v1.1 (see LICENSE).
+# Evaluation use only. No production use. No AI/ML training.
+# Commercial licensing: mysterysmaster16@gmail.com
+
 """Oracle smoke test: run the partner starter's extraction/redaction/
 canonicalization on a realistic OpenAI-style OTLP span and print the
 pinned values the Rust implementation must match."""

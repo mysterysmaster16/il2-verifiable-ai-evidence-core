@@ -1,3 +1,9 @@
+// Copyright (c) 2026 David Martin Daniels d/b/a Infinite Loop Living
+// Intelligence (IL²). All rights reserved. Patent pending.
+// Licensed under the IL² Evaluation License v1.1 (see LICENSE).
+// Evaluation use only. No production use. No AI/ML training.
+// Commercial licensing: mysterysmaster16@gmail.com
+
 //! Boundary governor: per-session decision state machine.
 //! A faithful port of the Python reference sidecar's
 //! `BoundaryGovernor` + `PolicyMatcher` + `word_entropy`

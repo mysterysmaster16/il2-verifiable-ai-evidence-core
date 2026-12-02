@@ -1,4 +1,12 @@
-# IL² Open-Source Core — Trust Boundaries
+<!--
+Copyright (c) 2026 David Martin Daniels d/b/a Infinite Loop Living
+Intelligence (IL²). All rights reserved. Patent pending.
+Licensed under the IL² Evaluation License v1.1 (see LICENSE).
+Evaluation use only. No production use. No AI/ML training.
+Commercial licensing: mysterysmaster16@gmail.com
+-->
+
+# IL² Verifiable AI Evidence Core — Trust Boundaries
 
 **Status: 2026-11-29.** What this core proves, what it does not prove, and
 what was decided to get it here. Read this before relying on a bundle

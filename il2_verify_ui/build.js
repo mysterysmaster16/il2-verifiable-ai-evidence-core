@@ -1,3 +1,9 @@
+// Copyright (c) 2026 David Martin Daniels d/b/a Infinite Loop Living
+// Intelligence (IL²). All rights reserved. Patent pending.
+// Licensed under the IL² Evaluation License v1.1 (see LICENSE).
+// Evaluation use only. No production use. No AI/ML training.
+// Commercial licensing: mysterysmaster16@gmail.com
+
 // Build the single-file IL2 verifier: inline JSZip, tweetnacl, and the
 // verifier core into src/template.html -> il2_verify_ui.html.
 // Usage: node build.js

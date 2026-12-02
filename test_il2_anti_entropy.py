@@ -1,4 +1,10 @@
 #!/usr/bin/env python3
+# Copyright (c) 2026 David Martin Daniels d/b/a Infinite Loop Living
+# Intelligence (IL²). All rights reserved. Patent pending.
+# Licensed under the IL² Evaluation License v1.1 (see LICENSE).
+# Evaluation use only. No production use. No AI/ML training.
+# Commercial licensing: mysterysmaster16@gmail.com
+
 """Anti-entropy tests (2026-11-20, spec fleet_anti_entropy_spec.md):
 a node that missed gossip catches up on a peer's spine by digest
 exchange, verifies everything before applying it (signature,

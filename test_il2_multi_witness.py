@@ -1,3 +1,9 @@
+# Copyright (c) 2026 David Martin Daniels d/b/a Infinite Loop Living
+# Intelligence (IL²). All rights reserved. Patent pending.
+# Licensed under the IL² Evaluation License v1.1 (see LICENSE).
+# Evaluation use only. No production use. No AI/ML training.
+# Commercial licensing: mysterysmaster16@gmail.com
+
 """Multi-witness tests (2026-11-18, Item 5): quorum receipts
 (Rekor + S3), the previous_witness_hash chain, and the
 auditor's quorum + chain checks. House style: plain asserts,

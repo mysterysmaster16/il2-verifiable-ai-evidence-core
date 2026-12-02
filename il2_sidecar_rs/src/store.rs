@@ -1,3 +1,9 @@
+// Copyright (c) 2026 David Martin Daniels d/b/a Infinite Loop Living
+// Intelligence (IL²). All rights reserved. Patent pending.
+// Licensed under the IL² Evaluation License v1.1 (see LICENSE).
+// Evaluation use only. No production use. No AI/ML training.
+// Commercial licensing: mysterysmaster16@gmail.com
+
 //! Durable hash-only decision log: SQLite, INSERT-only, Merkle
 //! spine. A faithful port of the Python reference sidecar's
 //! `AuditStore` (`il2_sidecar.py`): same schema, same triggers,

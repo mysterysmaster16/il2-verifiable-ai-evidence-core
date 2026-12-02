@@ -1,3 +1,9 @@
+// Copyright (c) 2026 David Martin Daniels d/b/a Infinite Loop Living
+// Intelligence (IL²). All rights reserved. Patent pending.
+// Licensed under the IL² Evaluation License v1.1 (see LICENSE).
+// Evaluation use only. No production use. No AI/ML training.
+// Commercial licensing: mysterysmaster16@gmail.com
+
 //! AWS KMS driver -- signing via the KMS Sign API (SigV4).
 //!
 //! The driver signs with an Ed25519 key held in KMS

@@ -1,3 +1,9 @@
+# Copyright (c) 2026 David Martin Daniels d/b/a Infinite Loop Living
+# Intelligence (IL²). All rights reserved. Patent pending.
+# Licensed under the IL² Evaluation License v1.1 (see LICENSE).
+# Evaluation use only. No production use. No AI/ML training.
+# Commercial licensing: mysterysmaster16@gmail.com
+
 """Witness production hardening tests (roadmap 8, D2 + D3-Python + D5):
 signed S3 GET in the Python auditor, bounded verify-side retry,
 and the hardened live mocks. House style: plain asserts, run

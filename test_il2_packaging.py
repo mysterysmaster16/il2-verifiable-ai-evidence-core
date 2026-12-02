@@ -1,4 +1,10 @@
 #!/usr/bin/env python3
+# Copyright (c) 2026 David Martin Daniels d/b/a Infinite Loop Living
+# Intelligence (IL²). All rights reserved. Patent pending.
+# Licensed under the IL² Evaluation License v1.1 (see LICENSE).
+# Evaluation use only. No production use. No AI/ML training.
+# Commercial licensing: mysterysmaster16@gmail.com
+
 """Roadmap 10 D1: the deployment unit is buildable from a verified
 archive cut, verifies its own hashes at install, fails closed on
 tampering, reproduces the same file hashes across builds, and
@@ -69,7 +75,7 @@ def extract(tarball, dest):
 # ----------------------------------------------------------------
 # CORE-TREE NOTE (staged core only; the live-tree copy is untouched):
 # the -22 archive zip is a proprietary artifact and is not staged in
-# the open-source core tree, so this suite has nothing to build from
+# the source-available core tree, so this suite has nothing to build from
 # here. Skip cleanly (exit 0) instead of failing at import time.
 if not os.path.isfile(ARCHIVE):
     print('SKIP: IL2_PACKAGING_ARCHIVE absent in core tree:', ARCHIVE)

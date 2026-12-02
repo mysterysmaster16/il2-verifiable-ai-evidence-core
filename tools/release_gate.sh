@@ -1,4 +1,10 @@
 #!/bin/bash
+# Copyright (c) 2026 David Martin Daniels d/b/a Infinite Loop Living
+# Intelligence (IL²). All rights reserved. Patent pending.
+# Licensed under the IL² Evaluation License v1.1 (see LICENSE).
+# Evaluation use only. No production use. No AI/ML training.
+# Commercial licensing: mysterysmaster16@gmail.com
+
 # IL2 release gate: full regression + live cold-audit verification.
 # Run before every codebase cut. Exits non-zero on any failure.
 # Steps: run_all.sh (cargo + Python suites + hostile demo), rebuild

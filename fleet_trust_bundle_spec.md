@@ -1,3 +1,11 @@
+<!--
+Copyright (c) 2026 David Martin Daniels d/b/a Infinite Loop Living
+Intelligence (IL²). All rights reserved. Patent pending.
+Licensed under the IL² Evaluation License v1.1 (see LICENSE).
+Evaluation use only. No production use. No AI/ML training.
+Commercial licensing: mysterysmaster16@gmail.com
+-->
+
 # Trust bundle packaging (fleet)
 
 Status: APPROVED/BUILT (2026-11-20) — David's go-ahead 2026-11-20

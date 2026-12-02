@@ -1,4 +1,10 @@
 #!/usr/bin/env python3
+# Copyright (c) 2026 David Martin Daniels d/b/a Infinite Loop Living
+# Intelligence (IL²). All rights reserved. Patent pending.
+# Licensed under the IL² Evaluation License v1.1 (see LICENSE).
+# Evaluation use only. No production use. No AI/ML training.
+# Commercial licensing: mysterysmaster16@gmail.com
+
 """Roadmap 9 D1+D2: the pack pipeline (signed distribution +
 hot reload). The Rust side (staging, activation, gossip,
 sweep, export) is covered by the Rust pack tests; this suite

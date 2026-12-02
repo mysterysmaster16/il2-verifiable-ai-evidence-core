@@ -1,3 +1,9 @@
+// Copyright (c) 2026 David Martin Daniels d/b/a Infinite Loop Living
+// Intelligence (IL²). All rights reserved. Patent pending.
+// Licensed under the IL² Evaluation License v1.1 (see LICENSE).
+// Evaluation use only. No production use. No AI/ML training.
+// Commercial licensing: mysterysmaster16@gmail.com
+
 // IL2 browser verifier core — mirrors il2_auditor.py --replay (cold).
 // Zero network: all inputs come from the dropped bundle. The caller
 // injects sha256 (async, bytes -> bytes) and ed25519Verify

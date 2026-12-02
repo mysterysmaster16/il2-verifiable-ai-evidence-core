@@ -1,3 +1,9 @@
+# Copyright (c) 2026 David Martin Daniels d/b/a Infinite Loop Living
+# Intelligence (IL²). All rights reserved. Patent pending.
+# Licensed under the IL² Evaluation License v1.1 (see LICENSE).
+# Evaluation use only. No production use. No AI/ML training.
+# Commercial licensing: mysterysmaster16@gmail.com
+
 # Cross-compilation linker for the ARM edge target. The aarch64 stdlib
 # alone is not enough: linking needs the target gcc (apt:
 # gcc-aarch64-linux-gnu). Without this, cargo invokes host `cc` and

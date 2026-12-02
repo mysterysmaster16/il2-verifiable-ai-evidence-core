@@ -1,3 +1,9 @@
+// Copyright (c) 2026 David Martin Daniels d/b/a Infinite Loop Living
+// Intelligence (IL²). All rights reserved. Patent pending.
+// Licensed under the IL² Evaluation License v1.1 (see LICENSE).
+// Evaluation use only. No production use. No AI/ML training.
+// Commercial licensing: mysterysmaster16@gmail.com
+
 //! Human overrides: officer registry, signed ALLOW_ONCE payloads,
 //! and the disclosure summary. A faithful port of
 //! `il2_overrides.py`. The sidecar accepts PRE-SIGNED payloads

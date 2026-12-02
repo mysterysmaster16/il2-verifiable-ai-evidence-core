@@ -1,7 +1,15 @@
-# IL² Open-Source Core — Quickstart
+<!--
+Copyright (c) 2026 David Martin Daniels d/b/a Infinite Loop Living
+Intelligence (IL²). All rights reserved. Patent pending.
+Licensed under the IL² Evaluation License v1.1 (see LICENSE).
+Evaluation use only. No production use. No AI/ML training.
+Commercial licensing: mysterysmaster16@gmail.com
+-->
+
+# IL² Verifiable AI Evidence Core — Quickstart
 
 **Status: 2026-11-29.** This is the staged 168-file core (plus `LICENSE`,
-`NOTICE.md`, the manifest copy, and these three step-9 docs — 174 files on
+`README.md`, `NOTICE.md`, the manifest copy, and these three step-9 docs — 175 files on
 disk). It is the
 verifiable evidence & replay engine: it lets anyone generate, inspect, and
 independently verify IL² audit bundles offline. It is **tamper-evident, not
@@ -41,7 +49,7 @@ network and no staging stack.
 - `packs/` — the generic framework packs (EU AI Act, ISO/IEC 42001, NIST AI
   RMF, IL² scope gate).
 - `tools/` — the doctor, the release gate, and the keygen test.
-- `LICENSE` (IL² Evaluation License v1.0), `NOTICE.md` (attribution + provenance),
+- `LICENSE` (IL² Evaluation License v1.1), `README.md` (license notice), `NOTICE.md` (attribution + provenance),
   `MANIFEST.md` (per-file SHA-256s, this file).
 
 Provenance: staged from the sealed 320-file baseline

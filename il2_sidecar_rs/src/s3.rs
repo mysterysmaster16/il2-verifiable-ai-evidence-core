@@ -1,3 +1,9 @@
+// Copyright (c) 2026 David Martin Daniels d/b/a Infinite Loop Living
+// Intelligence (IL²). All rights reserved. Patent pending.
+// Licensed under the IL² Evaluation License v1.1 (see LICENSE).
+// Evaluation use only. No production use. No AI/ML training.
+// Commercial licensing: mysterysmaster16@gmail.com
+
 //! S3 witness backend (2026-11-18, Item 5): store the signed
 //! witness artifact as an object in a bucket with Object Lock
 //! enabled. The object body is the artifact's canonical bytes;

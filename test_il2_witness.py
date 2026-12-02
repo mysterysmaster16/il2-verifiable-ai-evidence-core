@@ -1,3 +1,9 @@
+# Copyright (c) 2026 David Martin Daniels d/b/a Infinite Loop Living
+# Intelligence (IL²). All rights reserved. Patent pending.
+# Licensed under the IL² Evaluation License v1.1 (see LICENSE).
+# Evaluation use only. No production use. No AI/ML training.
+# Commercial licensing: mysterysmaster16@gmail.com
+
 """Witness publication tests (2026-11-17, artifact model 2026-11-18):
 the signed witness artifact (cross-track golden with the Rust
 witness test), RFC 6962 inclusion-proof verification of a

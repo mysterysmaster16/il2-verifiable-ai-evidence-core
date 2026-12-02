@@ -1,22 +1,213 @@
-IL² EVALUATION LICENSE v1.0
+IL² EVALUATION LICENSE v1.1
 
-Copyright (c) 2026 Infinite Loop Living Intelligence (IL²).
-All rights reserved.
+Copyright (c) 2026 David Martin Daniels, doing business as Infinite Loop
+Living Intelligence ("IL²"). All rights reserved.
 
-Permission is granted to view, inspect, and run the included tests of
-this source code solely to evaluate IL² and to verify the behavior of
-the IL² evidence and replay primitives ("Evaluation").
+Patent pending.
 
-No other right is granted. Without a separate commercial license from
-Infinite Loop Living Intelligence, you may not use, copy, modify,
-distribute, sublicense, sell, deploy, host, or incorporate this code —
-in whole or in part — into any product, service, or system, whether
-commercial or non-commercial. Evaluation does not include use in
-production, use to provide a service to others, or use as part of
-any product.
+Commercial licensing and permissions: mysterysmaster16@gmail.com
 
-This license grants no patent rights.
+This is a source-available license. It is NOT an open-source license.
+The source code is visible so that it can be evaluated, not so that it can
+be used.
 
-THE CODE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE, AND NON-INFRINGEMENT.
+By cloning, downloading, forking, running, or otherwise using the Software,
+you accept these terms. If you do not accept them, do not use the Software.
+
+
+1. DEFINITIONS
+
+"Licensor" means David Martin Daniels, doing business as Infinite Loop
+Living Intelligence (IL²), and his successors and assigns.
+
+"Software" means all source code, tests, scripts, data, documentation, and
+other materials in this repository, and any part of them.
+
+"You" means the individual accepting these terms. If you accept on behalf
+of an employer or other organization, "You" includes that organization, and
+you represent that you have authority to bind it.
+
+"Evaluation" means a good-faith, non-production technical assessment of the
+Software to (a) verify that it behaves as the Licensor's documentation
+describes, including the IL² evidence and replay primitives, by reading the
+code and running the included tests, and (b) decide whether to seek a
+commercial license.
+
+"Production" means any use other than Evaluation, including use with real
+or live data, use in or alongside any operational system, and use for any
+commercial, internal-business, research-product, or service purpose.
+
+
+2. EVALUATION LICENSE
+
+Subject to these terms, the Licensor grants You a limited, personal,
+non-exclusive, non-transferable, non-sublicensable, revocable license,
+solely for Evaluation, to:
+
+(a) view and read the Software;
+
+(b) make the copies reasonably necessary for Evaluation, namely one working
+    copy per individual evaluator on a system under your control, and
+    forks made on GitHub; and
+
+(c) run the included tests, and run the Software only as needed to execute
+    them, on non-production systems.
+
+You may conduct Evaluation on behalf of your employer or organization.
+Each individual who accesses the Software must obtain it from the
+Licensor's repository and is bound by these terms. Do not pass copies to
+colleagues or anyone else.
+
+You may truthfully describe the results of your Evaluation in your own
+words, and quote short excerpts where reasonably necessary to do so, with
+attribution to IL². You may not publish the Software or substantial
+portions of it.
+
+
+3. RESTRICTIONS
+
+Except as expressly permitted in Section 2, You may not, and may not allow
+anyone else to:
+
+(a) use the Software in Production, deploy it, host it, or run it as a
+    service;
+
+(b) use the Software to provide any product or service to anyone, or
+    incorporate any part of it into any product, service, or system,
+    whether commercial or non-commercial;
+
+(c) copy, modify, translate, port, or adapt the Software, create derivative
+    works of it, or write code, documentation, or specifications derived
+    from or substantially based on it;
+
+(d) distribute, publish, sell, rent, lease, sublicense, transfer, or mirror
+    the Software, including by posting it anywhere other than GitHub;
+
+(e) use the Software, or any part of it or its structure, behavior, tests,
+    or outputs, to train, fine-tune, distill, evaluate for training,
+    embed, index, or otherwise develop, improve, or populate any machine
+    learning model, artificial intelligence system, dataset, vector
+    database, or retrieval corpus, or scrape or crawl it in bulk for any
+    such purpose. You may give portions of the Software to an AI assistant
+    to help with your own Evaluation only if the provider is contractually
+    or by configuration barred from retaining that input or using it for
+    training, and the input is not stored in any persistent or shared index;
+
+(f) use the Software to design, build, or improve any product or service
+    that competes with IL² or the Licensor's products or services;
+
+(g) remove or alter any copyright, patent, trademark, or license notice; or
+
+(h) attempt to circumvent these restrictions.
+
+
+4. OWNERSHIP AND RESERVATION OF RIGHTS
+
+The Software is licensed, not sold. The Licensor retains all right, title,
+and interest in the Software and in all intellectual property in it. All
+rights not expressly granted are reserved. No license is granted by
+implication, estoppel, exhaustion, or otherwise.
+
+The Software embodies subject matter that is the subject of pending patent
+applications. The Licensor grants no patent license, except a limited
+license under the Licensor's patent rights solely to the extent necessary
+to conduct Evaluation as permitted by Section 2, which ends when your
+license ends. No license is granted under any trade secret.
+
+If You make any written claim that the Software or any IL² technology
+infringes any patent, your license under these terms ends immediately.
+
+
+5. TRADEMARKS
+
+These terms grant no right to use "IL²," "IL2," "Infinite Loop Living
+Intelligence," or any related name, logo, or mark, except to accurately
+identify the Software when describing your Evaluation.
+
+
+6. CONTRIBUTIONS AND FEEDBACK
+
+The Licensor is not obliged to accept contributions or suggestions. If You
+submit a pull request, issue, patch, idea, or other contribution or
+feedback, You grant the Licensor a perpetual, irrevocable, worldwide,
+royalty-free, transferable, sublicensable license to use, copy, modify,
+distribute, and commercialize it in any way and under any terms, including
+by relicensing it. You represent that you have the right to grant this
+license. This Section applies in place of any default rule under which
+contributions are licensed on the repository's license terms.
+
+
+7. GITHUB
+
+GitHub's Terms of Service give GitHub users certain rights to view and
+fork public repositories on GitHub. Nothing in these terms limits those
+rights as they apply on GitHub. Those rights do not extend to any use of
+the Software outside the GitHub service, which is governed solely by these
+terms.
+
+
+8. TERMINATION
+
+Your license ends automatically, without notice, if You breach any of these
+terms. The Licensor may also end it at any time by notice to You or by
+removing the Software from public availability. The Licensor may reinstate
+a terminated license, but only in writing.
+
+When your license ends, You must immediately stop all use of the Software,
+and delete all copies, forks you control, and materials derived from it,
+and certify in writing that you have done so if the Licensor asks.
+Sections 3, 4, 5, 6, 8, 9, 10, 11, and 12 survive termination.
+
+
+9. DISCLAIMER OF WARRANTY
+
+THE SOFTWARE IS PROVIDED "AS IS" AND "AS AVAILABLE," WITHOUT WARRANTY OF
+ANY KIND, EXPRESS, IMPLIED, OR STATUTORY, INCLUDING WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, TITLE, AND
+NON-INFRINGEMENT. THE LICENSOR DOES NOT WARRANT THAT THE SOFTWARE IS
+SECURE, ERROR-FREE, OR SUITABLE FOR ANY PURPOSE, AND ANY PERFORMANCE OR
+SECURITY FIGURES IN THE DOCUMENTATION ARE REPORTED RESULTS, NOT GUARANTEES.
+
+
+10. LIMITATION OF LIABILITY
+
+TO THE MAXIMUM EXTENT PERMITTED BY LAW, THE LICENSOR WILL NOT BE LIABLE TO
+YOU OR ANYONE ELSE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL,
+CONSEQUENTIAL, EXEMPLARY, OR PUNITIVE DAMAGES, OR FOR LOSS OF DATA, PROFITS,
+OR BUSINESS, ARISING OUT OF OR RELATING TO THESE TERMS OR THE SOFTWARE,
+UNDER ANY LEGAL THEORY, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGES.
+IF LIABILITY CANNOT BE EXCLUDED, THE LICENSOR'S TOTAL LIABILITY WILL NOT
+EXCEED US$100.
+
+
+11. REMEDIES
+
+You acknowledge that a breach of Sections 2 through 5 would cause the
+Licensor irreparable harm for which damages would be inadequate, and that
+the Licensor may seek injunctive or other equitable relief without posting
+a bond, in addition to any other remedy.
+
+
+12. GOVERNING LAW AND VENUE; GENERAL
+
+These terms are governed by the laws of the State of Florida and the
+United States, without regard to conflict-of-laws rules. The exclusive
+venue for any dispute is the state courts located in Pinellas County,
+Florida, or the United States District Court for the Middle District of
+Florida, Tampa Division, and You consent to personal jurisdiction there.
+
+These terms are the entire agreement about the Software, replace any prior
+version for copies obtained on or after the date of this version, and may
+be changed only in writing by the Licensor. If any provision is held
+unenforceable, the rest remains in effect. A failure to enforce a
+provision is not a waiver. You may not assign these terms; the Licensor
+may. Notices to the Licensor go to the email address at the top of this
+file.
+
+
+13. COMMERCIAL LICENSES
+
+For any use beyond Evaluation, including Production, integration, hosting,
+redistribution, or any other right not granted here, contact the Licensor
+at the address at the top of this file to obtain a separate written
+commercial license.

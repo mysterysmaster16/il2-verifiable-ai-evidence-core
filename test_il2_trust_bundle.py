@@ -1,4 +1,10 @@
 #!/usr/bin/env python3
+# Copyright (c) 2026 David Martin Daniels d/b/a Infinite Loop Living
+# Intelligence (IL²). All rights reserved. Patent pending.
+# Licensed under the IL² Evaluation License v1.1 (see LICENSE).
+# Evaluation use only. No production use. No AI/ML training.
+# Commercial licensing: mysterysmaster16@gmail.com
+
 """Trust bundle tests (2026-11-20, spec fleet_trust_bundle_spec.md):
 the export (and the per-checkpoint evidence bundle) carries the
 TSA certs, witness pubkeys and pinned auditor hashes, so a

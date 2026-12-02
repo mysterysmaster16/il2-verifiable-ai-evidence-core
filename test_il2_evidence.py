@@ -1,4 +1,10 @@
 #!/usr/bin/env python3
+# Copyright (c) 2026 David Martin Daniels d/b/a Infinite Loop Living
+# Intelligence (IL²). All rights reserved. Patent pending.
+# Licensed under the IL² Evaluation License v1.1 (see LICENSE).
+# Evaluation use only. No production use. No AI/ML training.
+# Commercial licensing: mysterysmaster16@gmail.com
+
 """Evidence bundle tests (2026-11-18, item 2): the bundle the
 Rust sidecar serves at GET /audit/evidence, verified by the
 Python auditor's verify_evidence_bundle from the bundle alone

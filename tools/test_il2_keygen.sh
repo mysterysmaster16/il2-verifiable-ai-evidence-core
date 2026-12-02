@@ -1,4 +1,10 @@
 #!/usr/bin/env bash
+# Copyright (c) 2026 David Martin Daniels d/b/a Infinite Loop Living
+# Intelligence (IL²). All rights reserved. Patent pending.
+# Licensed under the IL² Evaluation License v1.1 (see LICENSE).
+# Evaluation use only. No production use. No AI/ML training.
+# Commercial licensing: mysterysmaster16@gmail.com
+
 # CLI integration checks for the il2_keygen --conf precedence fix.
 #
 # SAFETY: only ever touches a fresh temp tree under

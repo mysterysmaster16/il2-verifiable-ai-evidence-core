@@ -1,3 +1,11 @@
+<!--
+Copyright (c) 2026 David Martin Daniels d/b/a Infinite Loop Living
+Intelligence (IL²). All rights reserved. Patent pending.
+Licensed under the IL² Evaluation License v1.1 (see LICENSE).
+Evaluation use only. No production use. No AI/ML training.
+Commercial licensing: mysterysmaster16@gmail.com
+-->
+
 # OperatorFailure — typed failure evidence (design FROZEN v1)
 
 Status: design frozen 2026-11-27 (David + partner). **Build queued, NOT built,

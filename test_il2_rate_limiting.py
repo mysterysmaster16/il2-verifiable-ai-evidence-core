@@ -1,4 +1,10 @@
 #!/usr/bin/env python3
+# Copyright (c) 2026 David Martin Daniels d/b/a Infinite Loop Living
+# Intelligence (IL²). All rights reserved. Patent pending.
+# Licensed under the IL² Evaluation License v1.1 (see LICENSE).
+# Evaluation use only. No production use. No AI/ML training.
+# Commercial licensing: mysterysmaster16@gmail.com
+
 """Per-peer rate limiting (spec fleet_rate_limiting_spec.md):
 token buckets, per-key isolation, and the sync-budget gate in
 Fleet.anti_entropy_round. Run: python3 test_il2_rate_limiting.py

@@ -1,4 +1,12 @@
-# IL² Open-Source Core — Verification Guide
+<!--
+Copyright (c) 2026 David Martin Daniels d/b/a Infinite Loop Living
+Intelligence (IL²). All rights reserved. Patent pending.
+Licensed under the IL² Evaluation License v1.1 (see LICENSE).
+Evaluation use only. No production use. No AI/ML training.
+Commercial licensing: mysterysmaster16@gmail.com
+-->
+
+# IL² Verifiable AI Evidence Core — Verification Guide
 
 **Status: 2026-11-29.** The full standalone verification procedure for the
 staged 168-file core. Every result below was produced inside this tree
@@ -24,8 +32,8 @@ awk '/^[0-9a-f]{64}/ {print $1"  "$2}' MANIFEST.md | sha256sum -c -
 find . -type f | wc -l
 ```
 
-Expected: **168 manifest entries, all OK, 0 mismatches.** 174 files on
-disk (168 manifest files + `LICENSE` + `NOTICE.md` + `MANIFEST.md` +
+Expected: **168 manifest entries, all OK, 0 mismatches.** 175 files on
+disk (168 manifest files + `LICENSE` + `README.md` + `NOTICE.md` + `MANIFEST.md` +
 `QUICKSTART.md` + `VERIFICATION_GUIDE.md` + `TRUST_BOUNDARIES.md`). 0 proprietary files, 0 build artifacts (`target/`,
 `node_modules/`, `__pycache__`, `.db`, logs) — the stage is shipped
 clean; anything you build below creates those, and you should remove

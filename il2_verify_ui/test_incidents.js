@@ -1,3 +1,9 @@
+// Copyright (c) 2026 David Martin Daniels d/b/a Infinite Loop Living
+// Intelligence (IL²). All rights reserved. Patent pending.
+// Licensed under the IL² Evaluation License v1.1 (see LICENSE).
+// Evaluation use only. No production use. No AI/ML training.
+// Commercial licensing: mysterysmaster16@gmail.com
+
 // Node unit tests for the incidents (failures.json) step of verify_core.
 // Asserts the fault invariant is enforced: non-zero dropped/exhausted from
 // failures.summary forces verdict fail and reports the true counts.
