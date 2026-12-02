@@ -26,6 +26,7 @@
     * { box-sizing: border-box; }
     body {
       margin: 0;
+      padding-top: 34px; /* room for the fixed offline badge */
       background: var(--bg);
       color: var(--text);
       font-family: var(--sans);
@@ -78,6 +79,43 @@
       color: var(--ok);
       border-color: rgba(34, 197, 94, 0.35);
       background: var(--ok-bg);
+    }
+
+    /* Always-visible offline badge: a fixed banner stating the verified
+       property that this page makes zero network requests by design.
+       Static text only — no script, no counting, no network calls. */
+    .offline-badge {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: center;
+      align-items: baseline;
+      gap: 14px;
+      flex-wrap: wrap;
+      padding: 6px 12px;
+      background: var(--ok-bg);
+      border-bottom: 1px solid rgba(34, 197, 94, 0.4);
+      color: var(--ok);
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+    }
+
+    .offline-badge .offline-badge-count {
+      font-family: var(--mono);
+      font-weight: 600;
+      letter-spacing: 0;
+    }
+
+    /* Header license badge: bold, visible at load, static text only. */
+    .license-badge {
+      margin-top: 6px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--text);
     }
 
     .dropzone {
@@ -218,13 +256,18 @@
   </style>
 </head>
 <body>
+  <div class="offline-badge" role="note" aria-label="Offline verification: zero network requests">
+    <span>OFFLINE VERIFICATION •</span>
+    <span class="offline-badge-count">0 NETWORK REQUESTS</span>
+  </div>
   <div class="wrap">
     <header>
       <div>
         <h1>IL² Audit Bundle Verifier (Offline Read-Only)</h1>
         <div class="subtitle">Local cryptographic &amp; protocol verification — zero uploads, zero outbound network fetches</div>
+        <div class="license-badge">IL² Evaluation License • v1.0</div>
       </div>
-      <span class="pill offline">OFFLINE MODE • NO NETWORK FETCH</span>
+      <span class="pill offline">OFFLINE VERIFICATION • 0 NETWORK REQUESTS</span>
     </header>
 
     <div id="dropzone" class="dropzone">
