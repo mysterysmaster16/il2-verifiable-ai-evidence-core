@@ -1,0 +1,957 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IL² Offline Audit Bundle Verifier</title>
+  <style>
+    :root {
+      --bg: #0f131a;
+      --panel: #171d28;
+      --panel-2: #1e2635;
+      --text: #e8eef7;
+      --muted: #9aa7bd;
+      --border: #2c374b;
+      --ok: #22c55e;
+      --ok-bg: rgba(34, 197, 94, 0.12);
+      --warn: #f59e0b;
+      --warn-bg: rgba(245, 158, 11, 0.12);
+      --err: #ef4444;
+      --err-bg: rgba(239, 68, 68, 0.12);
+      --accent: #38bdf8;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      line-height: 1.5;
+    }
+
+    .wrap {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 24px 20px 64px;
+    }
+
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 16px;
+      margin-bottom: 20px;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 1.25rem;
+      font-weight: 650;
+      letter-spacing: -0.01em;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 0.875rem;
+      margin-top: 2px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--panel);
+    }
+
+    .pill.offline {
+      color: var(--ok);
+      border-color: rgba(34, 197, 94, 0.35);
+      background: var(--ok-bg);
+    }
+
+    .dropzone {
+      border: 1.5px dashed var(--border);
+      background: var(--panel);
+      border-radius: 10px;
+      padding: 24px;
+      text-align: center;
+      transition: border-color 0.15s ease, background 0.15s ease;
+      margin-bottom: 20px;
+    }
+
+    .dropzone.dragover {
+      border-color: var(--accent);
+      background: var(--panel-2);
+    }
+
+    .dropzone input[type="file"] {
+      display: none;
+    }
+
+    .btn {
+      display: inline-block;
+      margin-top: 10px;
+      padding: 8px 14px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: var(--panel-2);
+      color: var(--text);
+      font-size: 0.875rem;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .btn:hover { border-color: var(--accent); }
+    .btn:disabled { opacity: 0.5; cursor: default; }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+    }
+
+    .card .label {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+    }
+
+    .card .value {
+      font-size: 1.2rem;
+      font-weight: 650;
+      margin-top: 4px;
+      font-family: var(--mono);
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      font-family: var(--mono);
+    }
+
+    .badge.pass { background: var(--ok-bg); color: var(--ok); }
+    .badge.warn { background: var(--warn-bg); color: var(--warn); }
+    .badge.fail { background: var(--err-bg); color: var(--err); }
+
+    section {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+      margin-bottom: 18px;
+    }
+
+    section h2 {
+      margin: 0 0 12px;
+      font-size: 0.95rem;
+      font-weight: 600;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.84rem;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 8px 10px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    th {
+      color: var(--muted);
+      font-weight: 600;
+      font-size: 0.76rem;
+      text-transform: uppercase;
+    }
+
+    .mono { font-family: var(--mono); word-break: break-all; }
+    .muted { color: var(--muted); }
+
+    pre {
+      margin: 0;
+      padding: 12px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      overflow-x: auto;
+      white-space: pre-wrap;
+    }
+
+    ul.limits { margin: 0; padding-left: 20px; }
+    ul.limits li { margin: 4px 0; }
+    .kv { display: grid; grid-template-columns: 200px 1fr; gap: 4px 12px; margin: 8px 0; }
+    .kv dt { color: var(--muted); }
+    .kv dd { margin: 0; word-break: break-all; }
+    .failbox { background: var(--err-bg); border: 1px solid rgba(239, 68, 68, 0.35);
+      border-radius: 8px; padding: 12px 16px; margin: 12px 0; }
+    .failbox ul { margin: 6px 0 0; padding-left: 20px; }
+    .failbox li { margin: 4px 0; }
+    .row { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <h1>IL² Audit Bundle Verifier (Offline Read-Only)</h1>
+        <div class="subtitle">Local cryptographic &amp; protocol verification — zero uploads, zero outbound network fetches</div>
+      </div>
+      <span class="pill offline">OFFLINE MODE • NO NETWORK FETCH</span>
+    </header>
+
+    <div id="dropzone" class="dropzone">
+      <div><strong>Select or drop an <code>audit_bundle.zip</code></strong> (or a raw bundle <code>.json</code>)</div>
+      <div class="muted" style="font-size: 0.84rem; margin-top: 4px;">
+        All checks run locally in-browser. Even if bundle metadata lists a remote URL
+        (such as <code>rekor_base</code>), no network requests are made — the bundle is
+        the sole authority. Optionally also drop <code>failures.json</code> for the
+        incident roll-up.
+      </div>
+      <label class="btn" for="bundle-input">Choose Bundle Archive</label>
+      <input id="bundle-input" type="file" accept=".zip,.json,application/zip" multiple />
+      <div id="bundle-status" class="muted" style="font-size: 0.82rem; margin-top: 10px;">No bundle loaded.</div>
+      <div class="row" style="justify-content: center; margin-top: 12px;">
+        <button class="btn" id="verify-btn" disabled>Verify bundle</button>
+        <button class="btn" id="clear-btn" disabled>Clear</button>
+        <span id="verify-status" class="muted" style="font-size: 0.82rem;"></span>
+      </div>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <div class="label">Overall Status</div>
+        <div class="value" id="kpi-status"><span class="badge warn">WAITING</span></div>
+      </div>
+      <div class="card">
+        <div class="label">Checkpoints</div>
+        <div class="value" id="kpi-checkpoints">—</div>
+      </div>
+      <div class="card">
+        <div class="label">Leaves</div>
+        <div class="value" id="kpi-leaves">—</div>
+      </div>
+      <div class="card">
+        <div class="label">Witness Receipts</div>
+        <div class="value" id="kpi-witnesses">—</div>
+      </div>
+      <div class="card">
+        <div class="label">Fault Invariants</div>
+        <div class="value" id="kpi-faults">—</div>
+      </div>
+    </div>
+
+    <section id="verdict-section" hidden>
+      <h2>Verdict</h2>
+      <div id="verdict-badge"></div>
+      <p id="verdict-text" style="margin: 10px 0 0;"></p>
+      <div id="verdict-failures" class="failbox" hidden><strong>Failing checks</strong><ul id="verdict-failures-list"></ul></div>
+    </section>
+
+    <section>
+      <h2>Check Results &amp; Protocol Fidelity</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Check</th>
+            <th>Result</th>
+            <th>Details</th>
+          </tr>
+        </thead>
+        <tbody id="checks-tbody">
+          <tr>
+            <td class="muted">Integrity, Key Lifecycle &amp; Epoch Trust</td>
+            <td><span class="badge warn">PENDING</span></td>
+            <td class="muted">Awaiting bundle load</td>
+          </tr>
+          <tr>
+            <td class="muted">Witness Receipts (Rekor + S3 Mixed Backend)</td>
+            <td><span class="badge warn">PENDING</span></td>
+            <td class="muted">Supports Rekor-only, S3-only (e.g. seq 28), and dual receipts offline</td>
+          </tr>
+          <tr>
+            <td class="muted"><code>previous_witness_hash</code> Membership / Ancestry</td>
+            <td><span class="badge warn">PENDING</span></td>
+            <td class="muted">Validates set membership rather than strict sequential adjacency</td>
+          </tr>
+          <tr>
+            <td class="muted">TSA &amp; Super-Head Verification</td>
+            <td><span class="badge warn">PENDING</span></td>
+            <td class="muted">Accepts pinned signer cert set and same-TSA primary+fallback pairs</td>
+          </tr>
+          <tr>
+            <td class="muted"><code>failures.json</code> &amp; Drop/Exhaustion Bounds</td>
+            <td><span class="badge warn">PENDING</span></td>
+            <td class="muted">Checks fault records and zero-drop / zero-exhaustion invariants</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2>Checkpoints &amp; Witness Anchors</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Seq</th>
+            <th>Status</th>
+            <th>Witness Backend</th>
+            <th>Anchor / Receipt Hash</th>
+          </tr>
+        </thead>
+        <tbody id="checkpoints-tbody">
+          <tr>
+            <td colspan="4" class="muted">Load a bundle to inspect checkpoints.</td>
+          </tr>
+        </tbody>
+      </table>
+      <p class="muted" style="font-size: 0.82rem; margin: 12px 0 0;">
+        S3 receipts are verified from <strong>bundle records only</strong> — this viewer
+        makes no network calls and has no S3 credentials. Live S3 re-verification is
+        the Python auditor's job:
+        <code>python il2_auditor.py --replay package.json</code>
+        (with read-only verifier credentials). Rekor inclusion proofs are verified
+        fully offline from the bundle. The staging log's tree-head signature is ECDSA,
+        not Ed25519, so it is honestly reported as <em>not verified</em>.
+      </p>
+    </section>
+
+    <section id="policy-section" hidden>
+      <h2>Policy Pack</h2>
+      <div id="policy-badge"></div>
+      <dl class="kv" id="policy-kv"></dl>
+      <div id="policy-failures" class="failbox" hidden><strong>Policy failures</strong><ul id="policy-failures-list"></ul></div>
+    </section>
+
+    <section id="incident-section" hidden>
+      <h2>Incident &amp; Recovery Roll-Up</h2>
+      <div id="incident-badge"></div>
+      <div id="incident-body"></div>
+    </section>
+
+    <section id="otel-section" hidden>
+      <h2>Client-Reported Telemetry (OTel)</h2>
+      <p class="muted" style="font-size: 0.9rem; margin: 0 0 12px;">
+        These leaves are <strong>client-asserted telemetry, not sidecar measurement</strong>.
+        Each leaf proves a span with a given content hash was received and recorded
+        under a named source identity; it does <strong>not</strong> prove the span is
+        accurate or complete. Client-asserted <code>containment_state</code>,
+        <code>risk_score</code>, and <code>previous_witness_hash</code> survive only
+        inside <code>attributes</code> as client data — they are evidence of what the
+        client claimed, never governor state. OTel spans are recorded, not gated:
+        no containment input, no scope gate.
+      </p>
+      <div id="otel-badge"></div>
+      <table>
+        <thead>
+          <tr>
+            <th>Seq</th>
+            <th>Signal</th>
+            <th>Source</th>
+            <th>Model</th>
+            <th>Payload hash</th>
+          </tr>
+        </thead>
+        <tbody id="otel-tbody">
+          <tr>
+            <td colspan="5" class="muted">No OTel leaves in this bundle.</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="report-section" hidden>
+      <h2>Executive Audit Report</h2>
+      <p class="muted">One click produces a standalone HTML report (printable to PDF)
+      with the verdict, the checks summarised in plain language, the witness
+      numbers, the failure roll-up, and the honest limits. Generated locally;
+      nothing is uploaded.</p>
+      <button class="btn" id="report-btn">Download executive report (.html)</button>
+    </section>
+
+    <section>
+      <h2>Honest limits</h2>
+      <ul class="limits">
+        <li>This verifier proves the named signers signed the recorded log and that
+        the log is intact. It does <strong>not</strong> prove the truth of what was recorded.</li>
+        <li>It does not live-verify S3 (bundle records only — see the witness note above).</li>
+        <li>It does not prove a parent understood a notice, that an upstream model
+        was not trained on student data, or that a deployment is compliant. Those
+        are human, vendor, and deployment controls.</li>
+        <li>It does not replace county counsel review of the policy pack, and it does
+        not author policy from regulation text.</li>
+        <li>A bundle that fails any step is reported as <strong>NOT verified</strong>.
+        There is no "mostly verified."</li>
+        <li>The viewer refuses to verify without a genesis manifest — it never
+        asserts one.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Verification Log &amp; Diagnostics</h2>
+      <pre id="diag-log">Ready. Drop a bundle to verify it locally.</pre>
+    </section>
+  </div>
+
+  <script>
+  /*__JSZIP__*/
+  </script>
+  <script>
+  /*__TWEETNACL__*/
+  </script>
+  <script>
+  /*__VERIFY_CORE__*/
+  </script>
+  <script>
+    // Guardrail: this verifier is strictly read-only and offline-only.
+    // Do not call fetch(), XMLHttpRequest, or WebSocket against bundle URLs
+    // (such as rekor_base). The bundle is the sole authority.
+    (function () {
+      'use strict';
+      var V = window.IL2Verify;
+      var state = { pkg: null, failures: null, failuresError: null, failuresSha256Hex: null, result: null, bundleName: '', failuresName: '' };
+
+      var dropzone = document.getElementById('dropzone');
+      var fileInput = document.getElementById('bundle-input');
+      var statusEl = document.getElementById('bundle-status');
+      var diagLog = document.getElementById('diag-log');
+      var verifyBtn = document.getElementById('verify-btn');
+      var clearBtn = document.getElementById('clear-btn');
+
+      function appendLog(line) {
+        diagLog.textContent += (diagLog.textContent ? '\n' : '') + line;
+      }
+      function setBadge(el, stateName, text) {
+        el.innerHTML = '<span class="badge ' + stateName + '">' + escapeHtml(text) + '</span>';
+      }
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      // Crypto adapters: Web Crypto SHA-256 + bundled tweetnacl Ed25519.
+      async function sha256(bytes) {
+        if (!window.crypto || !crypto.subtle) {
+          throw new Error('Web Crypto (crypto.subtle) is unavailable in this browser context');
+        }
+        var buf = await crypto.subtle.digest('SHA-256', bytes);
+        return new Uint8Array(buf);
+      }
+      function ed25519Verify(pubkey, msg, sig) {
+        return nacl.sign.detached.verify(new Uint8Array(msg), new Uint8Array(sig), new Uint8Array(pubkey));
+      }
+      function bytesToHex(bytes) {
+        var out = '';
+        for (var i = 0; i < bytes.length; i++) out += ('0' + bytes[i].toString(16)).slice(-2);
+        return out;
+      }
+
+      function updateButtons() {
+        verifyBtn.disabled = !state.pkg;
+        clearBtn.disabled = !state.pkg && !state.failures;
+        var parts = [];
+        if (state.pkg) parts.push('bundle: ' + state.bundleName);
+        if (state.failures) parts.push('failures: ' + state.failuresName);
+        statusEl.textContent = parts.join('  ·  ') || 'No bundle loaded.';
+      }
+
+      async function handleFiles(files) {
+        for (var i = 0; i < files.length; i++) {
+          var f = files[i];
+          try {
+            // Magic bytes first: a zip archive (PK\x03\x04) is a bundle
+            // whatever its filename or extension.
+            var head = new Uint8Array(await f.slice(0, 4).arrayBuffer());
+            var isZip = head.length === 4 && head[0] === 0x50 && head[1] === 0x4b && head[2] === 0x03 && head[3] === 0x04;
+            if (isZip || /\.zip$/i.test(f.name)) {
+              var zip = await JSZip.loadAsync(f);
+              var jsonNames = Object.keys(zip.files).filter(function (n) {
+                return /\.json$/i.test(n) && !zip.files[n].dir;
+              });
+              if (!jsonNames.length) throw new Error('zip contains no .json file');
+              var pick = jsonNames.find(function (n) { return /export|bundle|package/i.test(n); })
+                || jsonNames[0];
+              var text = await zip.file(pick).async('string');
+              state.pkg = V.parseJSON(text);
+              state.bundleName = f.name + ' / ' + pick;
+              appendLog('loaded bundle from zip: ' + pick + ' (' + text.length + ' bytes)');
+            } else if (/\.json$/i.test(f.name) || /\.txt$/i.test(f.name)) {
+              var jt = await f.text();
+              var parsed;
+              try {
+                parsed = V.parseJSON(jt);
+              } catch (parseErr) {
+                // Unparseable JSON that was clearly meant as a failures
+                // companion (name says failures, or a failures file was
+                // expected) goes to the malformed-failures diagnostic path,
+                // never silently treated as zero faults or as a bundle.
+                if (/failures/i.test(f.name)) {
+                  state.failuresError = f.name + ': ' + parseErr.message;
+                  appendLog('ERROR failures file unparseable: ' + state.failuresError);
+                } else {
+                  appendLog('ERROR could not parse ' + f.name + ': ' + parseErr.message);
+                }
+                continue;
+              }
+              // Content-shape detection: a document with a top-level failures
+              // array and no checkpoints is a failures roll-up, whatever its
+              // filename — never load it as a bundle.
+              if (parsed && (Array.isArray(parsed.failures) ||
+                  (parsed.summary && typeof parsed.summary === 'object' &&
+                   (parsed.summary.dropped !== undefined || parsed.summary.exhausted !== undefined))) &&
+                  !Array.isArray(parsed.checkpoints)) {
+                state.failures = parsed;
+                state.failuresName = f.name;
+                // Pin coverage (OperatorFailure v1): hash the exact
+                // loaded text so the core can compare it against
+                // the package's failure_summary.failures_sha256.
+                // BOM-free UTF-8 re-encodes identically.
+                state.failuresSha256Hex = bytesToHex(await sha256(new TextEncoder().encode(jt)));
+                appendLog('loaded failures roll-up by content shape (' + f.name + ')');
+              } else {
+                state.pkg = parsed;
+                state.bundleName = f.name;
+                appendLog('loaded bundle JSON: ' + f.name + ' (' + jt.length + ' bytes)');
+              }
+            } else {
+              appendLog('ignored file (not .zip/.json): ' + f.name);
+            }
+          } catch (err) {
+            appendLog('ERROR loading ' + f.name + ': ' + err.message);
+          }
+        }
+        updateButtons();
+      }
+
+      ['dragenter', 'dragover'].forEach(function (evt) {
+        dropzone.addEventListener(evt, function (e) {
+          e.preventDefault();
+          dropzone.classList.add('dragover');
+        });
+      });
+      ['dragleave', 'drop'].forEach(function (evt) {
+        dropzone.addEventListener(evt, function (e) {
+          e.preventDefault();
+          dropzone.classList.remove('dragover');
+        });
+      });
+      dropzone.addEventListener('drop', function (e) {
+        handleFiles(e.dataTransfer.files);
+      });
+      fileInput.addEventListener('change', function () {
+        handleFiles(fileInput.files);
+      });
+
+      clearBtn.addEventListener('click', function () {
+        state.pkg = null; state.failures = null; state.failuresError = null; state.failuresSha256Hex = null; state.result = null;
+        state.bundleName = ''; state.failuresName = '';
+        document.getElementById('verdict-section').hidden = true;
+        document.getElementById('policy-section').hidden = true;
+        document.getElementById('incident-section').hidden = true;
+        document.getElementById('otel-section').hidden = true;
+        document.getElementById('report-section').hidden = true;
+        diagLog.textContent = 'Ready. Drop a bundle to verify it locally.';
+        setBadge(document.getElementById('kpi-status'), 'warn', 'WAITING');
+        document.getElementById('kpi-checkpoints').textContent = '—';
+        document.getElementById('kpi-leaves').textContent = '—';
+        document.getElementById('kpi-witnesses').textContent = '—';
+        document.getElementById('kpi-faults').textContent = '—';
+        updateButtons();
+      });
+
+      verifyBtn.addEventListener('click', async function () {
+        if (!state.pkg) return;
+        verifyBtn.disabled = true;
+        document.getElementById('verify-status').textContent = 'Verifying…';
+        appendLog('verifying ' + state.bundleName + ' …');
+        appendLog('Offline guard active: ignoring external URLs in bundle metadata.');
+        var t0 = Date.now();
+        try {
+          var result = await V.verifyBundle(state.pkg, {
+            sha256: sha256, ed25519Verify: ed25519Verify,
+            failures: state.failures, failuresError: state.failuresError,
+            failuresSha256Hex: state.failuresSha256Hex
+          });
+          state.result = result;
+          appendLog('verification finished in ' + (Date.now() - t0) + ' ms — verdict: ' + result.verdict.toUpperCase());
+          renderReport(result);
+        } catch (err) {
+          appendLog('ERROR during verification: ' + (err && err.message));
+          document.getElementById('verify-status').textContent = 'Verification error: ' + err.message;
+        } finally {
+          verifyBtn.disabled = false;
+          document.getElementById('verify-status').textContent = '';
+        }
+      });
+
+      // Map the core result into the renderReport shape, then render the
+      // extra spec sections (policy, incidents, report export).
+      function renderReport(result) {
+        var s = result.steps || {};
+        var w = result.summary.witness || {};
+        var inc = result.summary.incidents || {};
+        var ok = result.verdict === 'pass';
+
+        var report = {
+          ok: ok,
+          checkpointsCount: result.summary.checkpoints || 0,
+          leavesCount: result.summary.leaves || 0,
+          witnessSummary: (w.rekorVerified || 0) + ' Rekor · ' + (w.s3Verified || 0) + ' S3' +
+            ((w.unwitnessed && w.unwitnessed.length) ? ' · unwitnessed ' + w.unwitnessed.join(',') : ''),
+          faultSummary: inc.present ? (inc.count + ' records · dropped ' + (inc.dropped || 0) + ' · exhausted ' + (inc.exhausted || 0)) : 'no records',
+          checks: [],
+          checkpoints: [],
+          notes: []
+        };
+
+        // Integrity / key lifecycle / epoch trust.
+        var integFails = [];
+        ['integrity', 'key_lifecycle', 'epoch_trust'].forEach(function (k) {
+          if (s[k]) integFails = integFails.concat(s[k].failures || []);
+        });
+        var integPass = s.integrity && s.integrity.status === 'pass' &&
+          s.key_lifecycle && s.key_lifecycle.status === 'pass' &&
+          s.epoch_trust && s.epoch_trust.status === 'pass';
+        report.checks.push({
+          name: 'Integrity, Key Lifecycle & Epoch Trust',
+          pass: !!integPass,
+          detail: integPass
+            ? 'roots ' + ((s.integrity.detail && s.integrity.detail.rootsVerified) || 0) +
+              ' · signatures ' + ((s.integrity.detail && s.integrity.detail.signaturesVerified) || 0) +
+              ' · rotations ' + (((s.key_lifecycle.detail && s.key_lifecycle.detail.rotations) || []).join(', ') || 'none')
+            : integFails.slice(0, 3).join(' | ')
+        });
+
+        // Witness receipts (mixed backend).
+        var wPass = s.witness && s.witness.status === 'pass';
+        report.checks.push({
+          name: 'Witness Receipts (Rekor + S3 Mixed Backend)',
+          pass: !!wPass,
+          detail: wPass
+            ? report.witnessSummary
+            : ((s.witness && s.witness.failures || []).slice(0, 3).join(' | '))
+        });
+
+        // previous_witness_hash membership.
+        var chainFails = (s.witness && s.witness.failures || []).filter(function (f) {
+          return f.indexOf('previous_witness_hash') !== -1;
+        });
+        report.checks.push({
+          name: 'previous_witness_hash Membership / Ancestry',
+          pass: chainFails.length === 0,
+          detail: chainFails.length === 0
+            ? 'every non-null link names an earlier published artifact (membership, not strict adjacency)'
+            : chainFails.slice(0, 3).join(' | ')
+        });
+
+        // TSA & super-head: the core verifies TSA tokens inside the witness
+        // payload rebuild and the checkpoint timestamp_token; the bundle's
+        // super-checkpoint heads are covered by the integrity step. Report
+        // the TSA mode from the bundle.
+        var tsa = state.pkg.tsa || {};
+        var tsaDetail = 'mode ' + (tsa.mode || 'unknown') +
+          ' · pinned certs ' + (((state.pkg.trust_bundle || {}).tsa_certs_b64 || []).length) +
+          ' · same-TSA primary+fallback pairs accepted (cert-set membership)';
+        report.checks.push({
+          name: 'TSA & Super-Head Verification',
+          pass: !!integPass,
+          detail: tsaDetail
+        });
+
+        // failures.json & drop/exhaustion bounds.
+        var dropped = inc.dropped || 0, exhausted = inc.exhausted || 0;
+        report.checks.push({
+          name: 'failures.json & Drop/Exhaustion Bounds',
+          pass: dropped === 0 && exhausted === 0,
+          detail: inc.present
+            ? inc.count + ' records · dropped ' + dropped + ' · exhausted ' + exhausted
+            : 'no failure records in this bundle'
+        });
+
+        // OTel client-reported telemetry (trust boundary).
+        var ot = result.summary.otel || { span: 0, refused: 0 };
+        var otelPass = s.otel && s.otel.status === 'pass';
+        report.checks.push({
+          name: 'OTel Client-Reported Telemetry (Trust Boundary)',
+          pass: !!otelPass,
+          detail: (ot.span || 0) + ' span leaves · ' + (ot.refused || 0) + ' refused · ' +
+            (otelPass
+              ? 'source_trust client_asserted_untrusted, no top-level containment/risk/ancestry claims'
+              : ((s.otel && s.otel.failures || []).slice(0, 3).join(' | ')))
+        });
+
+        // Checkpoints table.
+        var bySeq = w.bySeq || {};
+        Object.keys(bySeq).map(Number).sort(function (a, b) { return a - b; }).forEach(function (seq) {
+          var per = bySeq[seq];
+          var backs = Object.keys(per.backends || {});
+          if (!backs.length) {
+            report.checkpoints.push({ seq: seq, ok: false, backend: 'none', hash: 'unwitnessed (empty receipt)' });
+            return;
+          }
+          backs.forEach(function (bname) {
+            var d = per.backends[bname];
+            var hash = bname === 'rekor'
+              ? 'logIndex ' + (d.logIndex !== undefined ? d.logIndex : '?') + ' · treeSize ' + (d.treeSize !== undefined ? d.treeSize : '?')
+              : (d.witnessHash || '').slice(0, 16) + '…';
+            report.checkpoints.push({ seq: seq, ok: true, backend: bname, hash: hash });
+          });
+        });
+
+        report.notes.push('verdict: ' + result.verdict.toUpperCase());
+        report.notes.push('checkpoints: ' + report.checkpointsCount + ' · leaves: ' + report.leavesCount);
+        report.notes.push('witness: ' + report.witnessSummary);
+        if (result.failures.length) {
+          report.notes.push('failures: ' + result.failures.length);
+        }
+
+        // ---- render the shared shape ----
+        setBadge(document.getElementById('kpi-status'), report.ok ? 'pass' : 'fail', report.ok ? 'PASS' : 'FAIL');
+        document.getElementById('kpi-checkpoints').textContent = String(report.checkpointsCount);
+        document.getElementById('kpi-leaves').textContent = String(report.leavesCount);
+        document.getElementById('kpi-witnesses').textContent = report.witnessSummary;
+        document.getElementById('kpi-faults').textContent = report.faultSummary;
+
+        var checksBody = document.getElementById('checks-tbody');
+        checksBody.innerHTML = report.checks.map(function (c) {
+          return '<tr><td>' + escapeHtml(c.name) + '</td>' +
+            '<td><span class="badge ' + (c.pass ? 'pass' : 'fail') + '">' + (c.pass ? 'PASS' : 'FAIL') + '</span></td>' +
+            '<td class="mono">' + escapeHtml(c.detail || '') + '</td></tr>';
+        }).join('');
+
+        var cpBody = document.getElementById('checkpoints-tbody');
+        cpBody.innerHTML = report.checkpoints.map(function (cp) {
+          return '<tr><td class="mono">' + escapeHtml(String(cp.seq)) + '</td>' +
+            '<td><span class="badge ' + (cp.ok ? 'pass' : 'fail') + '">' + (cp.ok ? 'OK' : 'ERR') + '</span></td>' +
+            '<td class="mono">' + escapeHtml(cp.backend || 'none') + '</td>' +
+            '<td class="mono">' + escapeHtml(cp.hash || '—') + '</td></tr>';
+        }).join('');
+
+        report.notes.forEach(appendLog);
+
+        // ---- verdict section ----
+        var vs = document.getElementById('verdict-section');
+        vs.hidden = false;
+        setBadge(document.getElementById('verdict-badge'), ok ? 'pass' : 'fail',
+          ok ? 'BUNDLE VERIFIED' : 'BUNDLE NOT VERIFIED');
+        document.getElementById('verdict-text').textContent = ok
+          ? 'Every step passed: signatures, hash chain, key continuity, witness receipts, and policy pack all verify from the bundle alone.'
+          : 'One or more steps failed. The bundle is NOT verified. See the failing checks below.';
+        var vf = document.getElementById('verdict-failures');
+        var vfl = document.getElementById('verdict-failures-list');
+        if (result.failures.length) {
+          vfl.innerHTML = '';
+          result.failures.slice(0, 20).forEach(function (f) {
+            var li = document.createElement('li');
+            li.textContent = f;
+            vfl.appendChild(li);
+          });
+          vf.hidden = false;
+        } else {
+          vf.hidden = true;
+        }
+
+        // ---- policy section ----
+        var ps = document.getElementById('policy-section');
+        ps.hidden = false;
+        var pPass = s.policy && s.policy.status === 'pass';
+        setBadge(document.getElementById('policy-badge'), pPass ? 'pass' : 'fail', pPass ? 'POLICY PASS' : 'POLICY FAIL');
+        var pkv = document.getElementById('policy-kv');
+        pkv.innerHTML = '';
+        var packs = (result.summary.policy && result.summary.policy.packs) || [];
+        if (!packs.length) {
+          var dt = document.createElement('dt'); dt.textContent = 'Pack';
+          var dd = document.createElement('dd'); dd.textContent = 'none recorded in this bundle';
+          pkv.appendChild(dt); pkv.appendChild(dd);
+        }
+        packs.forEach(function (pack, idx) {
+          var dt2 = document.createElement('dt');
+          dt2.textContent = idx === 0 ? 'Active pack' : 'Pack ' + (idx + 1);
+          var dd2 = document.createElement('dd');
+          dd2.textContent = (pack.id || '—') + (pack.version ? ' v' + pack.version : '') +
+            (pack.effective ? ' · effective ' + pack.effective : '') +
+            (pack.operatorMatch === false ? ' · OPERATOR SET MISMATCH' : pack.operatorMatch === true ? ' · operators match genesis' : '');
+          pkv.appendChild(dt2); pkv.appendChild(dd2);
+        });
+        var pf = document.getElementById('policy-failures');
+        var pfl = document.getElementById('policy-failures-list');
+        if (s.policy && s.policy.failures && s.policy.failures.length) {
+          pfl.innerHTML = '';
+          s.policy.failures.forEach(function (f) {
+            var li = document.createElement('li');
+            li.textContent = f;
+            pfl.appendChild(li);
+          });
+          pf.hidden = false;
+        } else {
+          pf.hidden = true;
+        }
+
+        // ---- incident section ----
+        var is = document.getElementById('incident-section');
+        is.hidden = false;
+        var iPass = s.incidents && s.incidents.status === 'pass';
+        setBadge(document.getElementById('incident-badge'), iPass ? 'pass' : 'fail', iPass ? 'INCIDENTS PASS' : 'INCIDENTS FAIL');
+        var ib = document.getElementById('incident-body');
+        ib.innerHTML = '';
+        if (!inc.present) {
+          var p0 = document.createElement('p');
+          p0.className = 'muted';
+          p0.textContent = 'No failure records in this bundle (no failures.json dropped).';
+          ib.appendChild(p0);
+        } else {
+          var d = (s.incidents && s.incidents.detail) || {};
+          var p1 = document.createElement('p');
+          p1.textContent = 'Failure records: ' + (d.count || 0) +
+            ' · dropped: ' + (d.dropped || 0) + ' · exhausted: ' + (d.exhausted || 0) +
+            ' · healthy signal: dropped == 0 and exhausted == 0 with the outbox drained.';
+          ib.appendChild(p1);
+          var recs = d.records || [];
+          if (recs.length) {
+            var t2 = document.createElement('table');
+            t2.innerHTML = '<thead><tr><th>Failure ID</th><th>Code</th><th>Subsystem</th><th>Confidence</th><th>Impact / action</th></tr></thead>';
+            var tb2 = document.createElement('tbody');
+            recs.forEach(function (r) {
+              var tr = document.createElement('tr');
+              [[(r.failure_id || '').slice(0, 16) + '…', true],
+               [r.code || '', false],
+               [r.subsystem || '', false],
+               [r.diagnosis_confidence || '', false],
+               [(r.impact || '') + (r.operator_action ? ' — ' + r.operator_action : ''), false]
+              ].forEach(function (cell) {
+                var td = document.createElement('td');
+                if (cell[1]) td.className = 'mono';
+                td.textContent = cell[0];
+                tr.appendChild(td);
+              });
+              tb2.appendChild(tr);
+            });
+            t2.appendChild(tb2);
+            ib.appendChild(t2);
+          }
+        }
+
+        // ---- OTel client-reported telemetry section ----
+        var os = document.getElementById('otel-section');
+        os.hidden = false;
+        var oPass = s.otel && s.otel.status === 'pass';
+        setBadge(document.getElementById('otel-badge'), oPass ? 'pass' : 'fail', oPass ? 'OTEL PASS' : 'OTEL FAIL');
+        var otb = document.getElementById('otel-tbody');
+        otb.innerHTML = '';
+        var otelLeaves = ((result.summary.otel && result.summary.otel.leaves) || []);
+        if (!otelLeaves.length) {
+          var tr0 = document.createElement('tr');
+          var td0 = document.createElement('td');
+          td0.colSpan = 5; td0.className = 'muted';
+          td0.textContent = 'No OTel leaves in this bundle.';
+          tr0.appendChild(td0);
+          otb.appendChild(tr0);
+        } else {
+          otelLeaves.forEach(function (l) {
+            var tr = document.createElement('tr');
+            [[String(l.seq), true], [l.signal_kind || '', false], [l.source || '', false],
+             [l.model || '', false], [(l.payload_hash || '').slice(0, 16) + '…', true]
+            ].forEach(function (cell) {
+              var td = document.createElement('td');
+              if (cell[1]) td.className = 'mono';
+              td.textContent = cell[0];
+              tr.appendChild(td);
+            });
+            otb.appendChild(tr);
+          });
+        }
+
+        document.getElementById('report-section').hidden = false;
+      }
+
+      // ---- executive report export ----
+      document.getElementById('report-btn').addEventListener('click', function () {
+        if (!state.result) return;
+        var r = state.result;
+        var s = r.steps;
+        function h(x) { return String(x).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+        var w = r.summary.witness || {};
+        var inc = r.summary.incidents || {};
+        var rows = [];
+        rows.push('<h1>IL&sup2; Audit Bundle — Executive Report</h1>');
+        rows.push('<p>Bundle: ' + h(state.bundleName || '—') + '</p>');
+        rows.push('<p>Generated locally by the IL&sup2; Bundle Verifier (zero upload, zero network). ' +
+          'Verification mirrors <code>il2_auditor.py --replay</code> (cold).</p>');
+        rows.push('<h2>Verdict: ' + (r.verdict === 'pass' ? 'BUNDLE VERIFIED' : 'BUNDLE NOT VERIFIED') + '</h2>');
+        if (r.verdict !== 'pass') {
+          rows.push('<h3>Failing checks</h3><ul>' + r.failures.map(function (f) { return '<li>' + h(f) + '</li>'; }).join('') + '</ul>');
+        }
+        rows.push('<h2>Bundle integrity</h2>');
+        rows.push('<p>Checkpoints: ' + (r.summary.checkpoints || 0) + ' · Leaves: ' + (r.summary.leaves || 0) +
+          ' · Roots recomputed &amp; matched: ' + ((s.integrity && s.integrity.detail && s.integrity.detail.rootsVerified) || 0) +
+          ' · Signatures verified: ' + ((s.integrity && s.integrity.detail && s.integrity.detail.signaturesVerified) || 0) +
+          ' · Key rotations: ' + (((s.key_lifecycle && s.key_lifecycle.detail && s.key_lifecycle.detail.rotations) || []).join(', ') || 'none') + '</p>');
+        rows.push('<h2>External witnesses</h2>');
+        rows.push('<p>Rekor receipts verified (offline inclusion proofs): ' + (w.rekorVerified || 0) +
+          ' · S3 receipts verified (bundle records): ' + (w.s3Verified || 0) +
+          ' · Unwitnessed checkpoints: ' + ((w.unwitnessed && w.unwitnessed.length) ? w.unwitnessed.join(', ') : 'none') + '</p>');
+        rows.push('<p>S3 receipts are verified from bundle records only. Live S3 re-verification ' +
+          'is the Python auditor&rsquo;s job: <code>python il2_auditor.py --replay package.json</code>. ' +
+          'The staging log&rsquo;s tree-head signature is ECDSA, not Ed25519, and is honestly reported as not verified.</p>');
+        rows.push('<h2>Policy pack</h2>');
+        rows.push('<p>' + ((r.summary.policy && r.summary.policy.packs || []).map(function (p) {
+          return h((p.id || '—') + (p.version ? ' v' + p.version : '') + (p.effective ? ' · effective ' + p.effective : ''));
+        }).join('<br>') || 'none recorded') + '</p>');
+        rows.push('<h2>Incident &amp; recovery</h2>');
+        rows.push('<p>' + (inc.present ? ('Failure records: ' + inc.count + ' · dropped: ' + (inc.dropped || 0) + ' · exhausted: ' + (inc.exhausted || 0)) : 'No failure records in this bundle.') + '</p>');
+        var ot = r.summary.otel || { span: 0, refused: 0 };
+        rows.push('<h2>Client-reported telemetry (OTel)</h2>');
+        rows.push('<p>' + (ot.span || 0) + ' span leaves (' + (ot.traceSpan || 0) + ' trace_span · ' + (ot.genaiLog || 0) + ' genai_log) · ' + (ot.refused || 0) + ' refused. ' +
+          'These leaves are client-asserted telemetry, not sidecar measurement: each proves a span with a given content hash was received and recorded under a named source identity; it does not prove the span is accurate or complete. OTel spans are recorded, not gated.</p>');
+        rows.push('<h2>Honest limits</h2>');
+        rows.push('<ul><li>Proves the named signers signed the recorded log and the log is intact; it does not prove the truth of what was recorded.</li>' +
+          '<li>Does not live-verify S3 (bundle records only).</li>' +
+          '<li>Does not prove a parent understood a notice, that an upstream model was not trained on student data, or that a deployment is compliant.</li>' +
+          '<li>Does not replace county counsel review of the policy pack.</li>' +
+          '<li>A bundle that fails any step is NOT verified. There is no &ldquo;mostly verified.&rdquo;</li></ul>');
+        var html = '<!DOCTYPE html><html><head><meta charset="utf-8"><title>IL² Executive Audit Report</title>' +
+          '<style>body{font:16px/1.5 -apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;max-width:800px;margin:32px auto;padding:0 16px;color:#1a1a1a}h1{font-size:24px}h2{font-size:18px;margin-top:28px}code{font-size:13px}</style></head><body>' +
+          rows.join('\n') + '</body></html>';
+        var blob = new Blob([html], { type: 'text/html' });
+        var a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = 'il2_executive_audit_report.html';
+        document.body.appendChild(a);
+        a.click();
+        setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+        appendLog('executive report downloaded');
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,387 @@
+{
+  "facts_version": 1,
+  "jcs_vectors": [
+    {
+      "expected": "{\"𐀀\":2,\"￿\":1}",
+      "name": "utf16-key-order",
+      "note": "RFC 8785 sorts keys by UTF-16 code unit: U+10000 sorts BEFORE U+FFFF. UTF-8 byte order would give the opposite order.",
+      "value": {
+        "￿": 1,
+        "𐀀": 2
+      }
+    },
+    {
+      "expected": "{\"s\":\"a\\\"b\\\\c\\nd\\te\\rf\\u0001g\\bh\\fiéj\"}",
+      "name": "string-escapes",
+      "note": "Only \" \\ and U+0000-U+001F are escaped; non-ASCII (é) is emitted raw as UTF-8.",
+      "value": {
+        "s": "a\"b\\c\nd\te\rf\u0001g\bh\fiéj"
+      }
+    },
+    {
+      "expected": "{\"a\":[3,2,1],\"z\":{\"a\":1,\"b\":2}}",
+      "name": "nested-and-arrays",
+      "note": "Keys sort at every level; arrays preserve order.",
+      "value": {
+        "a": [
+          3,
+          2,
+          1
+        ],
+        "z": {
+          "a": 1,
+          "b": 2
+        }
+      }
+    },
+    {
+      "expected": "{\"max\":9223372036854775807,\"min\":-9223372036854775808,\"neg\":-1,\"zero\":0}",
+      "name": "integer-edges",
+      "note": "Integers print base-10 at the i64 edges.",
+      "value": {
+        "max": 9223372036854775807,
+        "min": -9223372036854775808,
+        "neg": -1,
+        "zero": 0
+      }
+    },
+    {
+      "expected": "{\"f\":false,\"t\":true}",
+      "name": "null-drop",
+      "note": "Null-valued keys are dropped before canonicalization.",
+      "value": {
+        "f": false,
+        "n": null,
+        "t": true
+      }
+    },
+    {
+      "expected": "{\"z\":2,\"é\":1}",
+      "name": "latin1-key-order",
+      "note": "U+00E9 (233) sorts after U+007A (122) under UTF-16.",
+      "value": {
+        "z": 2,
+        "é": 1
+      }
+    }
+  ],
+  "note": "Shared fixtures for OperatorFailure v1. Both the Rust implementation (il2_sidecar_rs/src/operator_failure.rs) and the Python implementation (il2_operator_failure.py) verify against this file byte-for-byte; tools/check_operator_failure_parity.py checks all three agree. The failure_id preimage is: domain bytes || schema_version ASCII || 0x00 || facts_version ASCII || 0x00 || code || 0x00 || canonical facts bytes. facts_hash is SHA256(domain || canonical facts). Occurrence metadata is never in the identity. All digests are synthetic vectors (hashes are fixed test values, not real witness data).",
+  "schema": "il2.operator_failure.golden_vectors.v1",
+  "schema_version": 1,
+  "vectors": [
+    {
+      "class": "Trust",
+      "code": "KeyContinuityBroken",
+      "determination_source": "Verification",
+      "diagnosed_at": "2026-11-28T12:00:00.000Z",
+      "diagnosis_confidence": "PROVEN",
+      "facts": {
+        "checkpoint_seq": 1,
+        "genesis_key_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "leaf_count": 3,
+        "signing_key_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "facts_hash": "2f45cfa6d745b21e6da9d85086fd5b38cc8ffb39c5bba332d177fcdd65ad9a47",
+      "facts_version": 1,
+      "failure_id": "6b83ae6498cdd80e7bb67a680ea8a969689a29334b2b6ed587a550adaaa5e1ae",
+      "impact": "checkpoints 1-3 cannot be verified under any recorded key",
+      "name": "key-continuity-broken",
+      "observed_at": "2026-11-28T12:00:00.000Z",
+      "occurrence_id": "00000000-0000-4000-8000-000000000001",
+      "operator_action": "archive the broken store; bootstrap a fresh store",
+      "probable_cause": "checkpoints 1-3 signed under a node key lost when the SoftHSM token was recreated; no KEY_ROTATION leaf",
+      "replayable": false,
+      "schema_version": 1,
+      "severity": "critical",
+      "subsystem": "auditor"
+    },
+    {
+      "class": "Trust",
+      "code": "Rekor409HashMismatch",
+      "determination_source": "Verification",
+      "diagnosed_at": "2026-11-28T12:00:00.000Z",
+      "diagnosis_confidence": "PROVEN",
+      "facts": {
+        "actual_witness_hash": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+        "backend": "rekor",
+        "checkpoint_seq": 6,
+        "expected_witness_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "rekor_uuid": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+      },
+      "facts_hash": "829ba152f3f59a6a33ed2719ce7f5859a6b67e42755e30d347e0c85a50bf24b9",
+      "facts_version": 1,
+      "failure_id": "e67afc1609365abe362886f5f0ae2e9fc970b04cea633bfdd498659080771ce3",
+      "impact": "checkpoint 6 witness row DROPPED (fail closed)",
+      "name": "rekor-409-hash-mismatch",
+      "observed_at": "2026-11-28T12:00:00.000Z",
+      "occurrence_id": "00000000-0000-4000-8000-000000000001",
+      "operator_action": "investigate the conflicting entry; never re-drive blindly",
+      "probable_cause": "Rekor 409: an entry already exists for this checkpoint but its payload hash does not match the witness hash",
+      "replayable": true,
+      "schema_version": 1,
+      "severity": "high",
+      "subsystem": "outbox"
+    },
+    {
+      "class": "Availability",
+      "code": "WitnessTimeout",
+      "determination_source": "Verification",
+      "diagnosed_at": "2026-11-28T12:00:00.000Z",
+      "diagnosis_confidence": "LIKELY",
+      "facts": {
+        "attempts": 10,
+        "backend": "s3",
+        "checkpoint_seq": 19,
+        "timeout_ms": 5000
+      },
+      "facts_hash": "ff2eb3f32dd9ca24ab2c2b02e20b14c8d7438aa68cab5a019cabfb2f9d929882",
+      "facts_version": 1,
+      "failure_id": "2ad0fde95bc91535a3a6f42c844ed98c361695d25c3ab805d2bc19223db07ad3",
+      "impact": "checkpoint 19 unpublished",
+      "name": "witness-timeout",
+      "observed_at": "2026-11-28T12:00:00.000Z",
+      "occurrence_id": "00000000-0000-4000-8000-000000000001",
+      "operator_action": "re-drive the outbox row",
+      "probable_cause": "S3 dispatch timed out 10 times",
+      "replayable": true,
+      "schema_version": 1,
+      "severity": "medium",
+      "subsystem": "witness"
+    },
+    {
+      "class": "Availability",
+      "code": "MissingWitnessReceipt",
+      "determination_source": "Verification",
+      "diagnosed_at": "2026-11-28T12:00:00.000Z",
+      "diagnosis_confidence": "LIKELY",
+      "facts": {
+        "backend": "s3",
+        "checkpoint_seq": 22,
+        "object_url": "s3://il2-witness-staging-989603044432/il2-witness/sidecar-staging-test-01/checkpoint-22.json"
+      },
+      "facts_hash": "4df6d13441e007dfb04cb214029730e8c10c8f312e01edcbd66bccdb0ad342d7",
+      "facts_version": 1,
+      "failure_id": "4dfb82966659484a10a3e9505aad7a27875ac5b8f76c1948aa070b7ecef0aef9",
+      "impact": "checkpoint 22 unwitnessed",
+      "name": "missing-witness-receipt",
+      "observed_at": "2026-11-28T12:00:00.000Z",
+      "occurrence_id": "00000000-0000-4000-8000-000000000001",
+      "operator_action": "verify the object directly; re-drive if absent",
+      "probable_cause": "no S3 receipt recorded for checkpoint 22 after the retry budget",
+      "replayable": true,
+      "schema_version": 1,
+      "severity": "high",
+      "subsystem": "witness"
+    },
+    {
+      "class": "Verification",
+      "code": "InclusionProofFailure",
+      "determination_source": "Verification",
+      "diagnosed_at": "2026-11-28T12:00:00.000Z",
+      "diagnosis_confidence": "PROVEN",
+      "facts": {
+        "checkpoint_seq": 17,
+        "log_index": 57098457,
+        "tree_size": 123456
+      },
+      "facts_hash": "de69e185b64709b36ccf547ec75fd8f900de6a832ca5de0a08292ad96c6a42d2",
+      "facts_version": 1,
+      "failure_id": "f5e3018c3af2fe8a2de6df117fdc87beaec67b4db04ec210659639c944e74ae6",
+      "impact": "checkpoint 17 witness claim unverified",
+      "name": "inclusion-proof-failure",
+      "observed_at": "2026-11-28T12:00:00.000Z",
+      "occurrence_id": "00000000-0000-4000-8000-000000000001",
+      "operator_action": "treat the checkpoint as unwitnessed; re-fetch the entry",
+      "probable_cause": "Rekor inclusion proof does not verify against the checkpoint root",
+      "replayable": true,
+      "schema_version": 1,
+      "severity": "critical",
+      "subsystem": "auditor"
+    },
+    {
+      "class": "Verification",
+      "code": "TsaVerificationFailure",
+      "determination_source": "Verification",
+      "diagnosed_at": "2026-11-28T12:00:00.000Z",
+      "diagnosis_confidence": "PROVEN",
+      "facts": {
+        "authority_url": "https://timestamp.sigstage.dev/api/v1/timestamp",
+        "checkpoint_seq": 28,
+        "token_serial": "00bff569bfa81f17944d41f6838619cd49dc1ce261"
+      },
+      "facts_hash": "e357f51817b2726eb7a7e6a3f706691fb8b4517fdbf13bcc061bb0703a388613",
+      "facts_version": 1,
+      "failure_id": "1ffd24d010a046bb9d49a8405fe2b9f13c9fe0f2e23f494bbdd06c597467baa4",
+      "impact": "checkpoint 28 time anchor unverified",
+      "name": "tsa-verification-failure",
+      "observed_at": "2026-11-28T12:00:00.000Z",
+      "occurrence_id": "00000000-0000-4000-8000-000000000001",
+      "operator_action": "re-stamp from a trusted TSA; keep the failed token as evidence",
+      "probable_cause": "TSA token signature does not verify under any pinned signer certificate",
+      "replayable": true,
+      "schema_version": 1,
+      "severity": "high",
+      "subsystem": "tsa"
+    },
+    {
+      "class": "Verification",
+      "code": "ReplayDivergence",
+      "determination_source": "Verification",
+      "diagnosed_at": "2026-11-28T12:00:00.000Z",
+      "diagnosis_confidence": "PROVEN",
+      "facts": {
+        "failed_check": "key_lifecycle",
+        "leaf_count": 51,
+        "node_id": "sidecar-staging-test-01"
+      },
+      "facts_hash": "d18533ec01b65b54e5e017909fc525e96a13d0ec9deefa4796f06b90d9b0df0e",
+      "facts_version": 1,
+      "failure_id": "71beadecbb2a4aefaacf6aadb18fc23bd16031bbd97632f8f4752d3dd5474648",
+      "impact": "the package's checkpoints cannot be trusted under the recorded key history",
+      "name": "replay-divergence",
+      "observed_at": "2026-11-28T12:00:00.000Z",
+      "occurrence_id": "00000000-0000-4000-8000-000000000001",
+      "operator_action": "investigate the divergent check; do not rely on the package's claims for this check",
+      "probable_cause": "cold replay: key lifecycle failed — checkpoints do not verify under the key in force",
+      "replayable": true,
+      "schema_version": 1,
+      "severity": "critical",
+      "subsystem": "replay"
+    },
+    {
+      "class": "Recovery",
+      "code": "OutboxRecoveryFailed",
+      "determination_source": "Verification",
+      "diagnosed_at": "2026-11-28T12:00:00.000Z",
+      "diagnosis_confidence": "LIKELY",
+      "facts": {
+        "attempts": 10,
+        "backend": "rekor",
+        "checkpoint_seq": 20
+      },
+      "facts_hash": "7e479e2bdd96e6e765bc25296f8944e53d2dc069728a502d30d3bf1a931912b3",
+      "facts_version": 1,
+      "failure_id": "e0416784293f6329e9cfa532adc62efd2c833514a13dda893ef9cf6f61cad814",
+      "impact": "checkpoint 20 unpublished",
+      "name": "outbox-recovery-failed",
+      "observed_at": "2026-11-28T12:00:00.000Z",
+      "occurrence_id": "00000000-0000-4000-8000-000000000001",
+      "operator_action": "manual recovery",
+      "probable_cause": "outbox row exhausted after 10 retries and cannot be re-driven",
+      "replayable": true,
+      "schema_version": 1,
+      "severity": "high",
+      "subsystem": "outbox"
+    },
+    {
+      "class": "Recovery",
+      "code": "OutboxRecoveryMismatch",
+      "determination_source": "Verification",
+      "diagnosed_at": "2026-11-28T12:00:00.000Z",
+      "diagnosis_confidence": "LIKELY",
+      "facts": {
+        "actual_receipt_hash": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+        "backend": "rekor",
+        "checkpoint_seq": 8,
+        "expected_receipt_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "facts_hash": "5836d77d44e94d12064b94ee85a26c7ba09519d7ddce6fa07daf96754ef869aa",
+      "facts_version": 1,
+      "failure_id": "bc0c91e2e6792ff7fb96690720c9fffeaabd7030617007340f064122ce0d03be",
+      "impact": "checkpoint 8 witness receipt inconsistent",
+      "name": "outbox-recovery-mismatch",
+      "observed_at": "2026-11-28T12:00:00.000Z",
+      "occurrence_id": "00000000-0000-4000-8000-000000000001",
+      "operator_action": "quarantine the row; reconcile against the Rekor entry",
+      "probable_cause": "outbox row re-drove to a different receipt than the one recorded",
+      "replayable": true,
+      "schema_version": 1,
+      "severity": "high",
+      "subsystem": "outbox"
+    },
+    {
+      "class": "Availability",
+      "code": "WitnessTimeout",
+      "determination_source": "Verification",
+      "diagnosed_at": "2026-11-28T12:00:00.000Z",
+      "diagnosis_confidence": "LIKELY",
+      "facts": {
+        "attempts": 10,
+        "backend": "s3",
+        "checkpoint_seq": 19,
+        "timeout_ms": 5000
+      },
+      "facts_hash": "ff2eb3f32dd9ca24ab2c2b02e20b14c8d7438aa68cab5a019cabfb2f9d929882",
+      "facts_version": 2,
+      "failure_id": "32cc9b2a0bc1d7a2a1bcd4c1274b122935c7bba03c6d27fb7537823deb9a5d5d",
+      "impact": "checkpoint 19 unpublished",
+      "name": "witness-timeout-facts-version-2",
+      "observed_at": "2026-11-28T12:00:00.000Z",
+      "occurrence_id": "00000000-0000-4000-8000-000000000001",
+      "operator_action": "re-drive the outbox row",
+      "probable_cause": "S3 dispatch timed out 10 times",
+      "replayable": true,
+      "schema_version": 1,
+      "severity": "medium",
+      "subsystem": "witness"
+    },
+    {
+      "class": "Availability",
+      "code": "WitnessTimeout",
+      "determination_source": "Operator",
+      "diagnosed_at": "2026-11-28T12:06:00.000Z",
+      "diagnosis_confidence": "LIKELY",
+      "facts": {
+        "attempts": 10,
+        "backend": "s3",
+        "checkpoint_seq": 19,
+        "timeout_ms": 5000
+      },
+      "facts_hash": "ff2eb3f32dd9ca24ab2c2b02e20b14c8d7438aa68cab5a019cabfb2f9d929882",
+      "facts_version": 1,
+      "failure_id": "2ad0fde95bc91535a3a6f42c844ed98c361695d25c3ab805d2bc19223db07ad3",
+      "impact": "checkpoint 19 unpublished",
+      "name": "witness-timeout-other-occurrence",
+      "observed_at": "2026-11-28T12:05:00.000Z",
+      "occurrence_id": "00000000-0000-4000-8000-000000000002",
+      "operator_action": "re-drive the outbox row",
+      "probable_cause": "a different operator's read of the same timeout",
+      "replayable": true,
+      "schema_version": 1,
+      "severity": "medium",
+      "subsystem": "witness"
+    },
+    {
+      "class": "Verification",
+      "code": "ReplayDivergence",
+      "determination_source": "Replay",
+      "diagnosed_at": "2026-11-29T00:00:00.000Z",
+      "diagnosis_confidence": "PROVEN",
+      "facts": {
+        "end_seq": 164,
+        "failed_check": "heartbeat",
+        "missing_seqs": [
+          161,
+          162,
+          163,
+          164
+        ],
+        "node_id": "sidecar-staging-test-01",
+        "start_seq": 161
+      },
+      "facts_hash": "f055c6c2c9f31677996540b2af73bfb6d7456875a677a680447d9c9caceed7d9",
+      "facts_version": 1,
+      "failure_id": "d092489a623466789c38352f9fc728a9951b9a0d87a507cb1844153877a62885",
+      "impact": "sequence span 161-164 unverifiable",
+      "name": "replay-divergence-sequence-gap",
+      "observed_at": "2026-11-29T00:00:00.000Z",
+      "occurrence_id": "00000000-0000-4000-8000-000000000003",
+      "operator_action": "investigate the recording gap",
+      "probable_cause": "heartbeat gap: no leaves for seqs 161-164",
+      "replayable": false,
+      "schema_version": 1,
+      "severity": "critical",
+      "subsystem": "replay"
+    }
+  ]
+}

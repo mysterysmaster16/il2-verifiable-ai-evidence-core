@@ -1,0 +1,62 @@
+[package]
+name = "il2_sidecar"
+version = "0.1.0"
+edition = "2021"
+description = "IL² production sidecar: governance proxy with tamper-evident audit spine"
+license = "MIT OR Apache-2.0"
+
+# No dependencies: the config layer is std-only by design.
+# (The contraction kernel is proprietary and is not part of this
+# public core.)
+
+[profile.release]
+# Production build profile -- one of the three hardening layers.
+opt-level = 3
+lto = true
+codegen-units = 1
+strip = true
+# A panic in the governance path must fail the process, not unwind
+# past a ledger commit; the abort is the backstop for everything
+# around the governance path.
+panic = "abort"
+
+[profile.dev]
+opt-level = 0
+debug = true
+
+[dependencies]
+base64 = "0.23.1"
+ed25519-dalek = { version = "3.0.0", features = ["rand_core"] }
+rusqlite = { version = "0.41.1", features = ["bundled"] }
+serde = { version = "1.0.229", features = ["derive"] }
+serde_json = "1.0.154"
+sha2 = { version = "0.10.9", features = ["oid"] }
+uuid = { version = "1.29.2", features = ["v4"] }
+cryptoki = "0.9"
+rsa = "0.9"
+p256 = "0.13"
+p384 = "0.13"
+zeroize = "1"
+# Client-side TLS for the driver layer (KMS, Vault, RFC 3161 TSA):
+# rustls (pure Rust, ring) + the system certificate store, with an
+# operator-supplied CA file override (IL2_TLS_CA_FILE). No
+# insecure-skip fallback anywhere: verification failure is
+# fail-closed. See src/http_client.rs.
+rustls = { version = "0.23", default-features = false, features = ["ring", "logging", "std", "tls12"] }
+rustls-native-certs = "0.8"
+rustls-pemfile = "2"
+# Compact binary serialization (serde + postcard) for the fleet
+# gossip wire protocol: FleetCheckpoint / VaccineEnvelope.
+# Postcard is deterministic for these fixed types, so the same
+# bytes that travel on the wire are what the Ed25519 signature
+# covers (canonical bytes = postcard of the unsigned view).
+postcard = { version = "1", features = ["alloc"] }
+# Serde's derive covers arrays only up to [u8; 32]; the 64-byte
+# signatures need BigArray.
+serde-big-array = "0.5"
+
+[dev-dependencies]
+# Test certificates (self-signed CA, expired/wrong-host certs) for
+# the http_client TLS tests. Pure Rust, test-only.
+rcgen = "0.14"
+time = "0.3"

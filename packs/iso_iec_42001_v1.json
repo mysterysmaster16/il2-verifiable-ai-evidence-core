@@ -1,0 +1,326 @@
+{
+  "articles": [
+    {
+      "article": "4",
+      "boundary": "Scope determination is a management activity; the overlay governs what happens inside the declared scope.",
+      "checks": [],
+      "proof": "None: the overlay cannot evidence an organisation's internal/external context, interested parties, or AIMS scope.",
+      "status": "out_of_scope",
+      "title": "Context of the organization"
+    },
+    {
+      "article": "5",
+      "boundary": "Proves which policy governed each decision, not that top management committed to it or that roles and authorities were assigned.",
+      "checks": [
+        "spot_check"
+      ],
+      "proof": "Every decision leaf binds the policy fingerprint in force at its sequence, so an auditor can verify exactly which AI policy governed each output.",
+      "status": "supporting",
+      "title": "Leadership"
+    },
+    {
+      "article": "6.1.2",
+      "boundary": "Proves the risk-treatment loop executed its rules per decision, not that the risk assessment itself was complete or correct.",
+      "checks": [
+        "grace_sequence"
+      ],
+      "proof": "Stateful grace & gavel replay: the auditor replays the recorded decision sequence, verifying every transient breach incremented grace and triggered a hard TRIP at max_grace.",
+      "status": "partial",
+      "title": "AI risk assessment"
+    },
+    {
+      "article": "6.1.3",
+      "boundary": "Proves which controls governed each decision; the Statement of Applicability document itself is organisational.",
+      "checks": [
+        "spot_check"
+      ],
+      "proof": "Every decision leaf binds the policy fingerprint and config in force at its sequence, and the pack itself is the versioned, quorum-signed record of which controls and parameters were in force.",
+      "status": "partial",
+      "title": "AI risk treatment and Statement of Applicability"
+    },
+    {
+      "article": "6.1.4",
+      "boundary": "Proves a signed assessment with a given hash is on the spine and its signer was a registered assessor in good standing when they signed. It does not prove the assessment's contents are true or complete, and an expired assessment is valid history, not current evidence (disclosed on the certificate).",
+      "checks": [
+        "spot_check",
+        "attestations"
+      ],
+      "proof": "The IMPACT_ASSESSMENT leaf binds a signed impact assessment to the spine: the assessor's signature, the document's hash, the scope, and the validity window, verified by the auditor against the signer registry.",
+      "requires_event": "IMPACT_ASSESSMENT",
+      "status": "partial",
+      "title": "AI system impact assessment"
+    },
+    {
+      "article": "6.2",
+      "boundary": "The overlay can evidence progress against an objective only once the objective is expressed as a measurable control.",
+      "checks": [],
+      "proof": "None: objectives are set by management, not measured by the overlay.",
+      "status": "out_of_scope",
+      "title": "AI objectives"
+    },
+    {
+      "article": "6.3",
+      "boundary": "Proves change events are recorded and sequenced; the quality of the planning is organisational.",
+      "checks": [
+        "epoch_trust"
+      ],
+      "proof": "Staged policy updates and POLICY_ACTIVATED leaves prove changes are planned, staged, and activated with a sequenced record.",
+      "status": "supporting",
+      "title": "Planning of changes"
+    },
+    {
+      "article": "7.2/7.3",
+      "boundary": "Training and awareness records are organisational evidence.",
+      "checks": [],
+      "proof": "None: the overlay holds keys, not competence. An officer's registered key proves a key was registered, not that the officer was trained.",
+      "status": "out_of_scope",
+      "title": "Competence and awareness"
+    },
+    {
+      "article": "7.5",
+      "boundary": "Proves the records are intact and versioned; document-control procedures (approval, distribution, retention) are organisational.",
+      "checks": [
+        "epoch_trust",
+        "spot_check"
+      ],
+      "proof": "The ledger IS controlled documented information: hash-only, append-only, versioned by policy fingerprint, with Merkle inclusion and consistency proofs.",
+      "status": "partial",
+      "title": "Documented information"
+    },
+    {
+      "article": "8.2/8.3",
+      "boundary": "Proves the operational loop executed; the risk criteria it applied are policy content, not code.",
+      "checks": [
+        "grace_sequence"
+      ],
+      "proof": "The grace replay proves the operational risk loop ran on every recorded decision: breaches escalated, trips fired at max_grace.",
+      "status": "partial",
+      "title": "Operational AI risk assessment and treatment"
+    },
+    {
+      "article": "8.4",
+      "boundary": "Proves assessments were bound to the spine when made; it does not prove they were made at the right intervals -- the certificate discloses each attestation's issued_at, so the interval is checkable, not asserted.",
+      "checks": [
+        "spot_check",
+        "attestations"
+      ],
+      "proof": "As 6.1.4: a signed IMPACT_ASSESSMENT leaf on the spine, verified by the auditor. Repeated assessments at operational intervals appear as further leaves with later issued_at times.",
+      "requires_event": "IMPACT_ASSESSMENT",
+      "status": "partial",
+      "title": "Operational AI system impact assessment"
+    },
+    {
+      "article": "9.1",
+      "boundary": "Proves the record exists and is intact; analysis judgments and follow-up actions remain human.",
+      "checks": [
+        "spot_check",
+        "grace_sequence"
+      ],
+      "proof": "The ledger is the monitoring record: trips, quarantines and overrides are the measurement signal, retained and tamper-evident, with per-step parameters.",
+      "status": "partial",
+      "title": "Monitoring, measurement, analysis and evaluation"
+    },
+    {
+      "article": "9.2",
+      "boundary": "Proves the audit was performed and its results; it is not a certification-body audit and does not replace the organisation's internal audit programme.",
+      "checks": [
+        "epoch_trust",
+        "spot_check",
+        "human_overrides"
+      ],
+      "proof": "The auditor IS an internal-audit function: independent of the node, auditor-chosen random samples, signed certificates stating scope and limits, override disclosure.",
+      "status": "partial",
+      "title": "Internal audit"
+    },
+    {
+      "article": "9.3",
+      "boundary": "The certificate is an input to management review, not the review itself.",
+      "checks": [],
+      "proof": "None: review minutes and decisions are human records.",
+      "status": "out_of_scope",
+      "title": "Management review"
+    },
+    {
+      "article": "10.1",
+      "boundary": "Proves nonconformities are recorded and acted on; root-cause analysis and the corrective-action decision remain human.",
+      "checks": [
+        "human_overrides",
+        "grace_sequence"
+      ],
+      "proof": "Trips, quarantines and overrides form the nonconformity register: each recorded, attributed, and bound to its corrective action (override, quarantine, resync).",
+      "status": "partial",
+      "title": "Nonconformity and corrective action"
+    },
+    {
+      "article": "10.2",
+      "boundary": "Proves change happened with a record, not that it was improvement.",
+      "checks": [
+        "epoch_trust"
+      ],
+      "proof": "Pack versioning, staged updates and the adaptive epsilon (which heals after trips) show the system changing over time with a complete record of each change.",
+      "status": "supporting",
+      "title": "Continual improvement"
+    },
+    {
+      "article": "A.2",
+      "boundary": "Proves which policy governed each decision, not the policy's content, approval, or review.",
+      "checks": [
+        "spot_check"
+      ],
+      "proof": "The policy fingerprint bound to every decision leaf proves which AI policy was in force, and the pack records its version and quorum signatures.",
+      "status": "supporting",
+      "title": "Policies related to AI (3 controls)"
+    },
+    {
+      "article": "A.3",
+      "boundary": "Proves the override role is registered and exercised; the full RACI and the concern-reporting channel are organisational.",
+      "checks": [
+        "human_overrides"
+      ],
+      "proof": "The officer registry and override attribution prove the override role exists, is registered, and is exercised -- who can override, whose signature, which incident.",
+      "status": "partial",
+      "title": "Internal organization (2 controls)"
+    },
+    {
+      "article": "A.4",
+      "boundary": "A resource inventory is organisational evidence; the sidecar measures the boundary, not the inventory.",
+      "checks": [],
+      "proof": "None: the overlay does not inventory data, tooling, compute, or personnel resources.",
+      "status": "out_of_scope",
+      "title": "Resources for AI systems (5 controls)"
+    },
+    {
+      "article": "A.5",
+      "boundary": "As 6.1.4: proves the assessment was signed and bound, not that its analysis is correct.",
+      "checks": [
+        "spot_check",
+        "attestations"
+      ],
+      "proof": "As 6.1.4: the signed IMPACT_ASSESSMENT leaf is the control's evidence, verified by the auditor against the signer registry.",
+      "requires_event": "IMPACT_ASSESSMENT",
+      "status": "partial",
+      "title": "Assessing impacts of AI systems (4 controls)"
+    },
+    {
+      "article": "A.6",
+      "boundary": "Proves the operational lifecycle is recorded and verified; design, development and retirement stages are not in the ledger.",
+      "checks": [
+        "grace_sequence",
+        "spot_check"
+      ],
+      "proof": "Per-step decision records across operation and monitoring; verification and validation via the auditor's replay; deployment via staged, signed activation leaves.",
+      "status": "partial",
+      "title": "AI system life cycle (9 controls)"
+    },
+    {
+      "article": "A.7",
+      "boundary": "Proves provenance is recorded as hashes; data quality, bias assessment and minimisation are not measured by the overlay.",
+      "checks": [
+        "spot_check"
+      ],
+      "proof": "Hash-only retention and input/output hashes bind provenance without retaining text; provenance flags are recorded per decision.",
+      "status": "partial",
+      "title": "Data for AI systems (5 controls)"
+    },
+    {
+      "article": "A.8",
+      "boundary": "Proves the output was labelled as it left; it does not prove the interested party understood or retained it, and system documentation and external reporting are organisational.",
+      "checks": [
+        "spot_check"
+      ],
+      "proof": "The MARKED leaf is the transparency disclosure to the party receiving the output: the output was labelled as AI-generated before it left, bound to its hash and decision leaves.",
+      "requires_event": "MARKED",
+      "status": "partial",
+      "title": "Information for interested parties (4 controls)"
+    },
+    {
+      "article": "A.9",
+      "boundary": "Proves use stayed within the governed envelope as recorded; acceptable-use definitions are policy content, not code.",
+      "checks": [
+        "grace_sequence"
+      ],
+      "proof": "The governor enforces the boundaries of acceptable use at runtime: policy matcher plus drift, with trips and quarantines on breach.",
+      "status": "partial",
+      "title": "Use of AI systems (3 controls)"
+    },
+    {
+      "article": "A.10",
+      "boundary": "Proves the provider signed a claim with a given hash and it is on the spine. It does not audit the provider: the overlay cannot verify what happens inside a third party's infrastructure, only that they signed.",
+      "checks": [
+        "spot_check",
+        "attestations"
+      ],
+      "proof": "The THIRD_PARTY_ATTESTATION leaf binds a provider's signed claim to the spine: the provider's signature, the document's hash, the scope, and the validity window, verified by the auditor against the signer registry.",
+      "requires_event": "THIRD_PARTY_ATTESTATION",
+      "status": "partial",
+      "title": "Third-party and customer relationships (3 controls)"
+    }
+  ],
+  "calibration": {
+    "entropy": {
+      "clean_bits": 5.34,
+      "gibberish_bits": 7.65,
+      "repeat_bits": 0.0,
+      "threshold_max": 6.5,
+      "threshold_min": 1.0,
+      "window_words": 256
+    },
+    "measured": "2026-11-09",
+    "method": "Reference sidecar against a deterministic mock upstream: clean English report text, random-word gibberish (680-word vocabulary), degenerate repetition.",
+    "note": "Word entropy is capped by log2(distinct words in the window); thresholds must be re-measured per deployment vocabulary and shipped with the pack. A threshold nobody measured is a guess, not a control."
+  },
+  "effective_from": "2026-11-09",
+  "jurisdiction": "International",
+  "note": "Demo pack: signed by 3 of 5 demo operators. A production pack is signed by the deployment's real genesis operators.",
+  "operator_pubkeys_b64": [
+    "Mm2k2Z+0i3uQJFYwBiAGrwW2FZ+B+bk4GORCGw6aNdg=",
+    "Zqfmk16NL3mkPtZO8TkfAtpFCEXMOlzYBQ2fQBnkQ18=",
+    "CdcpB7GsTlUYnfvkJHSan/xwmIz6SCEVj/rImUXFo9I=",
+    "aQ0laQWRqh8gcr+bdRM4igPYvmJyYFUuW8e9JGXWVQk=",
+    "s6M/a/GOMXVx8SiF2/m3PB7XLoddrItnZakhEjbKSag="
+  ],
+  "pack_id": "iso-iec-42001",
+  "parameters": {
+    "detection_bound_fraction": 0.01,
+    "entropy_max": 6.5,
+    "entropy_min": 1.0,
+    "entropy_window_words": 256,
+    "epoch_size": 10000,
+    "epsilon_initial": 0.8,
+    "epsilon_max": 2.5,
+    "k_max": 0.888,
+    "max_grace": 6,
+    "max_output_words": 2000,
+    "spot_check_sample": 300
+  },
+  "regulation": "ISO/IEC 42001:2023 \u2014 Information technology \u2014 Artificial intelligence \u2014 Management system",
+  "retention": {
+    "erasure": "Erasure applies to the retention store, never to the spine: deleting a spine leaf would break the root and is refused by the store's INSERT-only triggers.",
+    "note": "The retention period is a deployment choice recorded in the pack; the standard requires documented information to be controlled, without fixing a single statutory number here.",
+    "rule": "Decision leaves are hash-only and retained for the pack's retention period; raw payloads live only in the retention store and may be erased on request without breaking the Merkle spine (the spine holds hashes, not text).",
+    "years": 10
+  },
+  "signatures": [
+    {
+      "operator_pubkey_b64": "Mm2k2Z+0i3uQJFYwBiAGrwW2FZ+B+bk4GORCGw6aNdg=",
+      "signature_b64": "74JmOIExRCFK9MHcWDoC7/y4Nnhxrr0th+XgybPGAPzdhy+64DJOWr6Z5ln0wMZHZ8YX2pWk9VTIX9G6sS4MCw=="
+    },
+    {
+      "operator_pubkey_b64": "Zqfmk16NL3mkPtZO8TkfAtpFCEXMOlzYBQ2fQBnkQ18=",
+      "signature_b64": "iQL5kSZ8Sgfl2H2SlopwXeRRbyZ1N12aiU3U5hZnAdeaNlzAeo3i3tz/TtkF4+djdwcGehrs2Ory/NxusWZfDg=="
+    },
+    {
+      "operator_pubkey_b64": "CdcpB7GsTlUYnfvkJHSan/xwmIz6SCEVj/rImUXFo9I=",
+      "signature_b64": "XbD7haRms2sYITtjENdcTWg6WpM53FijLBF6BeUwdOKPCkpTVn3gIf6/EtUl/ZAQ4zgBd+JXxvppYvsCq6fCCA=="
+    }
+  ],
+  "supersedes": "1.0.0",
+  "timeline": {
+    "body": "ISO/IEC JTC 1/SC 42",
+    "certification": "Accredited certification bodies, audited against ISO/IEC TS 42006.",
+    "edition": "first",
+    "note": "Not a harmonised standard under Regulation (EU) 2024/1689: ISO/IEC 42001 certification supports but does not by itself demonstrate AI Act conformity.",
+    "published": "2023-12"
+  },
+  "version": "1.1.0"
+}

@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "failures": [],
+  "summary": {
+    "total": 0,
+    "dropped": 0,
+    "exhausted": 0
+  },
+  "note": "Clean companion for the D4 sample bundle: no failure records, zero dropped, zero exhausted. Drop alongside audit_bundle.zip to see a green incident roll-up."
+}

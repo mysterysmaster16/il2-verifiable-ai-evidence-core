@@ -1,0 +1,96 @@
+{
+  "resourceLogs": [
+    {
+      "resource": {
+        "attributes": [
+          {
+            "key": "service.name",
+            "value": {
+              "stringValue": "il2-sidecar-oracle-test"
+            }
+          }
+        ]
+      },
+      "scopeLogs": [
+        {
+          "scope": {
+            "name": "il2.genai.logs"
+          },
+          "logRecords": [
+            {
+              "timeUnixNano": "1764345601500000000",
+              "severityText": "INFO",
+              "traceId": "4bf92f3577b34da6a3ce929d0e0e4736",
+              "spanId": "00f067aa0ba902b7",
+              "attributes": [
+                {
+                  "key": "gen_ai.operation.name",
+                  "value": {
+                    "stringValue": "tool_call"
+                  }
+                },
+                {
+                  "key": "gen_ai.usage.output_tokens",
+                  "value": {
+                    "intValue": "42"
+                  }
+                },
+                {
+                  "key": "gen_ai.request.temperature",
+                  "value": {
+                    "doubleValue": 0.75
+                  }
+                },
+                {
+                  "key": "completion",
+                  "value": {
+                    "stringValue": "RAW_COMPLETION_SECRET_NEVER_IN_HASH"
+                  }
+                }
+              ],
+              "body": {
+                "kvlistValue": {
+                  "values": [
+                    {
+                      "key": "gen_ai.event.name",
+                      "value": {
+                        "stringValue": "choice"
+                      }
+                    },
+                    {
+                      "key": "status",
+                      "value": {
+                        "stringValue": "ok"
+                      }
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "timeUnixNano": "1764345602000000000",
+              "severityText": "DEBUG",
+              "attributes": [
+                {
+                  "key": "http.method",
+                  "value": {
+                    "stringValue": "GET"
+                  }
+                },
+                {
+                  "key": "http.status_code",
+                  "value": {
+                    "intValue": "200"
+                  }
+                }
+              ],
+              "body": {
+                "stringValue": "plain health check log"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

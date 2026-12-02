@@ -1,0 +1,107 @@
+{
+  "resourceSpans": [
+    {
+      "resource": {
+        "attributes": [
+          {
+            "key": "service.name",
+            "value": {
+              "stringValue": "il2-sidecar-oracle-test"
+            }
+          },
+          {
+            "key": "deployment.environment",
+            "value": {
+              "stringValue": "staging"
+            }
+          }
+        ]
+      },
+      "scopeSpans": [
+        {
+          "scope": {
+            "name": "il2.genai.tracer",
+            "version": "1.0.0"
+          },
+          "spans": [
+            {
+              "traceId": "4bf92f3577b34da6a3ce929d0e0e4736",
+              "spanId": "00f067aa0ba902b7",
+              "parentSpanId": "0000000000000001",
+              "name": "gen_ai.chat.completion",
+              "startTimeUnixNano": "1764345600123456000",
+              "attributes": [
+                {
+                  "key": "gen_ai.system",
+                  "value": {
+                    "stringValue": "openai"
+                  }
+                },
+                {
+                  "key": "gen_ai.request.model",
+                  "value": {
+                    "stringValue": "gpt-4o-mini"
+                  }
+                },
+                {
+                  "key": "test.int_120",
+                  "value": {
+                    "intValue": "120"
+                  }
+                },
+                {
+                  "key": "test.int_5",
+                  "value": {
+                    "intValue": "5"
+                  }
+                },
+                {
+                  "key": "test.float_pi_tail",
+                  "value": {
+                    "doubleValue": 5.341739
+                  }
+                },
+                {
+                  "key": "test.float_whole",
+                  "value": {
+                    "doubleValue": 5.0
+                  }
+                },
+                {
+                  "key": "prompt",
+                  "value": {
+                    "stringValue": "RAW_PROMPT_SECRET_NEVER_IN_HASH"
+                  }
+                },
+                {
+                  "key": "api_key",
+                  "value": {
+                    "stringValue": "sk-proj-secret-token-9999"
+                  }
+                },
+                {
+                  "key": "containment_state",
+                  "value": {
+                    "stringValue": "client_claimed_safe"
+                  }
+                },
+                {
+                  "key": "risk_score",
+                  "value": {
+                    "doubleValue": 0.01
+                  }
+                },
+                {
+                  "key": "previous_witness_hash",
+                  "value": {
+                    "stringValue": "sha256:client_spoofed_ancestry"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

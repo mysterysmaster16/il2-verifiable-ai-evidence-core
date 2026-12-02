@@ -1,0 +1,14 @@
+{
+  "failures": [],
+  "note": "pinned clean Xompanion for the D4 sample bundle",
+  "schema_version": 1,
+  "summary": {
+    "by_class": {},
+    "by_code": {},
+    "by_severity": {},
+    "dropped": 0,
+    "exhausted": 0,
+    "failures_sha256": null,
+    "total": 0
+  }
+}

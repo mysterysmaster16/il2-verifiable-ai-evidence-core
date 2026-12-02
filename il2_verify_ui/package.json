@@ -1,0 +1,7 @@
+{
+  "dependencies": {
+    "jszip": "^3.10.1",
+    "puppeteer-core": "^23.11.1",
+    "tweetnacl": "^1.0.3"
+  }
+}

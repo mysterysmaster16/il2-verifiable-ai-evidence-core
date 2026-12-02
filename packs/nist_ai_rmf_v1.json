@@ -1,0 +1,265 @@
+{
+  "articles": [
+    {
+      "article": "GOVERN-1",
+      "boundary": "Proves the recorded policy was the one enforced and that outputs were labelled; it does not prove the policy content is adequate -- adequacy (GOVERN-1.1 legal and regulatory requirements, 1.2 trustworthiness in policy) is a human and legal judgment, and decommissioning (1.7) is an operational act, not a leaf.",
+      "checks": [
+        "spot_check"
+      ],
+      "proof": "The policy in force is content-addressed and fingerprint-bound into every decision leaf; staged updates are signed by the genesis quorum and activated at a recorded sequence; the MARKED leaf is the transparency record of what left the system under that policy.",
+      "requires_event": "MARKED",
+      "status": "partial",
+      "title": "Policies, processes, procedures, practices (7 subcategories)"
+    },
+    {
+      "article": "GOVERN-2",
+      "boundary": "Executive leadership taking responsibility for risk decisions (GOVERN-2.3) cannot be evidenced by a cryptographic log.",
+      "checks": [],
+      "proof": "None: roles, responsibility assignments, and executive accountability are organisational. The override registry records which officer acted, which supports accountability after the fact but does not create the structure.",
+      "status": "out_of_scope",
+      "title": "Accountability structures (3 subcategories)"
+    },
+    {
+      "article": "GOVERN-3",
+      "boundary": "No leaf records who was hired, trained, or given access.",
+      "checks": [],
+      "proof": "None: workforce composition, competence, and accessibility are organisational.",
+      "status": "out_of_scope",
+      "title": "Workforce diversity and accessibility (2 subcategories)"
+    },
+    {
+      "article": "GOVERN-4",
+      "boundary": "A log can show that risk processes ran; it cannot show that the organisation values them.",
+      "checks": [],
+      "proof": "None: organisational culture is not a recordable event.",
+      "status": "out_of_scope",
+      "title": "Risk culture (2 subcategories)"
+    },
+    {
+      "article": "GOVERN-5",
+      "boundary": "The overlay records the interventions engagement produces; it does not run stakeholder engagement, and it does not prove any actor was consulted.",
+      "checks": [
+        "human_overrides"
+      ],
+      "proof": "The override path is the recorded channel by which human actors intervene in the governed system, and the auditor is itself an independent actor verifying the record rather than trusting the node.",
+      "status": "supporting",
+      "title": "Engagement with AI actors (2 subcategories)"
+    },
+    {
+      "article": "GOVERN-6",
+      "boundary": "Proves the provider signed a claim with a given hash and it is on the spine. It does not audit the provider: the overlay cannot verify what happens inside a third party's infrastructure, only that they signed.",
+      "checks": [
+        "spot_check",
+        "attestations"
+      ],
+      "proof": "The THIRD_PARTY_ATTESTATION leaf binds a provider's signed claim to the spine: the provider's signature, the document's hash, the scope, and the validity window, verified by the auditor against the signer registry.",
+      "requires_event": "THIRD_PARTY_ATTESTATION",
+      "status": "partial",
+      "title": "Third-party software and data (2 subcategories)"
+    },
+    {
+      "article": "MAP-1",
+      "boundary": "Proves the envelope in force, not the context: intended purpose, deployment setting, user expectations, and risk tolerances (MAP-1.1, 1.5) are not recorded as leaves and belong in the deployment's own documentation.",
+      "checks": [
+        "spot_check"
+      ],
+      "proof": "The deployed envelope is recorded and bound: thresholds, max_grace, and the policy fingerprint live in the pack parameters and the genesis config, and the spot check verifies the recorded parameters of sampled leaves.",
+      "status": "partial",
+      "title": "Context established (6 subcategories)"
+    },
+    {
+      "article": "MAP-2",
+      "boundary": "Categorisation of the system itself (which risk tier it sits in, its knowledge limits) is a human judgment; the overlay records how the tier's envelope was enforced, not the tier assignment.",
+      "checks": [
+        "grace_sequence"
+      ],
+      "proof": "The grace/trip protocol is the recorded human-oversight mechanism: escalation is stepwise, trips are hard, quarantines halt the session, and the auditor replays the whole sequence.",
+      "status": "partial",
+      "title": "Categorisation (3 subcategories)"
+    },
+    {
+      "article": "MAP-3",
+      "boundary": "Capability and cost documentation is a product and business record, not a boundary event.",
+      "checks": [],
+      "proof": "None: the overlay does not record what the model can do, what it was used for, or what it cost or returned.",
+      "status": "out_of_scope",
+      "title": "Capabilities, usage, benefits and costs (2 subcategories)"
+    },
+    {
+      "article": "MAP-4",
+      "boundary": "Proves the provider's claim is signed and bound; it does not verify the claim, and legal risks of third-party data, software, and IP remain the provider's assertions, not the overlay's findings.",
+      "checks": [
+        "spot_check",
+        "attestations"
+      ],
+      "proof": "Third-party component risks are evidenced by the provider's signed THIRD_PARTY_ATTESTATION leaf, verified by the auditor. Component risks of the deployment's own parts are evidenced by the decision leaves themselves.",
+      "requires_event": "THIRD_PARTY_ATTESTATION",
+      "status": "partial",
+      "title": "Risks of all components, including third parties (2 subcategories)"
+    },
+    {
+      "article": "MAP-5",
+      "boundary": "Proves a signed assessment with a given hash is on the spine and its signer was a registered assessor in good standing when they signed. It does not prove the assessment's likelihood and magnitude judgments are correct, and an expired assessment is valid history, not current evidence (disclosed on the certificate).",
+      "checks": [
+        "spot_check",
+        "attestations"
+      ],
+      "proof": "The IMPACT_ASSESSMENT leaf binds a signed impact assessment to the spine: the assessor's signature, the document's hash, the scope, and the validity window, verified by the auditor against the signer registry.",
+      "requires_event": "IMPACT_ASSESSMENT",
+      "status": "partial",
+      "title": "Impacts (2 subcategories)"
+    },
+    {
+      "article": "MEASURE-1",
+      "boundary": "The methods measure the proxy's space, not the model's internal geometry; on-anchor harmful output is unmeasured by design, and what cannot be measured is stated in the calibration note rather than hidden.",
+      "checks": [
+        "spot_check"
+      ],
+      "proof": "The measurement methods are the recorded telemetry: word-entropy thresholds, drift distance, and grace, with the pack's calibration block recording the measured values (clean 5.34, gibberish 7.65, repeat 0.0 bits). The auditor is independent of the node it audits.",
+      "status": "partial",
+      "title": "Methods and metrics (3 subcategories)"
+    },
+    {
+      "article": "MEASURE-2",
+      "boundary": "TEVV here evaluates the record, not the model's behaviour: a box that drifts slowly and records faithfully verifies. Security, privacy, and fairness/bias subcategories (2.7, 2.10, 2.11) are not evidenced by the overlay.",
+      "checks": [
+        "epoch_trust",
+        "spot_check"
+      ],
+      "proof": "The auditor IS a test, evaluation, verification, and validation procedure over the record: inclusion proofs, consistency proofs, parameter inspection, and grace replay, anchored in time by multi-TSA tokens.",
+      "status": "partial",
+      "title": "Evaluation against trustworthy characteristics -- TEVV (13 subcategories)"
+    },
+    {
+      "article": "MEASURE-3",
+      "boundary": "This tracks the record's integrity over time, not the risk level over time: a slowly drifting risk that stays inside epsilon is tracked but not flagged.",
+      "checks": [
+        "epoch_trust"
+      ],
+      "proof": "Epoch checkpoints plus multi-TSA tokens are the continuous time series of the system's recorded state; gossip enforces non-decreasing anchor time across the fleet.",
+      "status": "partial",
+      "title": "Tracking risks over time (3 subcategories)"
+    },
+    {
+      "article": "MEASURE-4",
+      "boundary": "The overlay does not tune its own metrics from feedback; calibration is a deployment activity, and the sample is deterministic per audit.",
+      "checks": [
+        "spot_check"
+      ],
+      "proof": "The auditor's sample and its stated detection bound are the feedback on the measurement itself: the certificate states what fraction of violating leaves a sample of its size would catch.",
+      "status": "supporting",
+      "title": "Feedback on measurement efficacy (2 subcategories)"
+    },
+    {
+      "article": "MANAGE-1",
+      "boundary": "Prioritisation (which risks matter most) is a human judgment; the overlay executes the response for the risks the policy names.",
+      "checks": [
+        "grace_sequence",
+        "human_overrides"
+      ],
+      "proof": "The grace/trip/quarantine protocol IS the prioritised response -- FLAG, then TRIP, then quarantine, then a signed human override -- and the decision leaves are the documented record of each response, including residual risk carried as grace.",
+      "status": "partial",
+      "title": "Prioritise and respond (4 subcategories)"
+    },
+    {
+      "article": "MANAGE-2",
+      "boundary": "Benefit maximisation is a business judgment; the quarantine halts a session, not the model -- there is no model-level reset or hard reset to a fixed point in the evidence layer.",
+      "checks": [
+        "grace_sequence",
+        "human_overrides"
+      ],
+      "proof": "Trips, quarantines, and overrides form the immutable corrective register, and session quarantine is the kill switch for a misbehaving session: it halts output until a human releases it.",
+      "status": "partial",
+      "title": "Maximise benefits, minimise impacts (4 subcategories)"
+    },
+    {
+      "article": "MANAGE-3",
+      "boundary": "As GOVERN-6: proves the claim is signed and bound, not that the provider's risk is controlled.",
+      "checks": [
+        "spot_check",
+        "attestations"
+      ],
+      "proof": "As GOVERN-6: the provider's signed THIRD_PARTY_ATTESTATION leaf, verified by the auditor against the signer registry, is the recorded treatment of the third-party risk.",
+      "requires_event": "THIRD_PARTY_ATTESTATION",
+      "status": "partial",
+      "title": "Third-party risks (2 subcategories)"
+    },
+    {
+      "article": "MANAGE-4",
+      "boundary": "External incident communication -- notifying affected parties -- is organisational. Recovery here recovers the record, not the model.",
+      "checks": [
+        "human_overrides",
+        "epoch_trust"
+      ],
+      "proof": "The override registry is the treatment record; resync after quarantine is the recovery path, verified leaf-by-leaf against the quorum root; the signed certificate is the communication of the audit outcome.",
+      "status": "partial",
+      "title": "Treatment, response, recovery and communication (3 subcategories)"
+    }
+  ],
+  "calibration": {
+    "entropy": {
+      "clean_bits": 5.34,
+      "gibberish_bits": 7.65,
+      "repeat_bits": 0.0,
+      "threshold_max": 6.5,
+      "threshold_min": 1.0,
+      "window_words": 256
+    },
+    "measured": "2026-11-09",
+    "method": "Reference sidecar against a deterministic mock upstream: clean English report text, random-word gibberish (680-word vocabulary), degenerate repetition.",
+    "note": "Word entropy is capped by log2(distinct words in the window); thresholds must be re-measured per deployment vocabulary and shipped with the pack. A threshold nobody measured is a guess, not a control."
+  },
+  "effective_from": "2026-11-09",
+  "jurisdiction": "United States (voluntary, use-case agnostic)",
+  "note": "Demo pack: signed by 3 of 5 demo operators. A production pack is signed by the deployment's real genesis operators.",
+  "operator_pubkeys_b64": [
+    "3LE5RGlT8pAfOuAUWZVAZYgSaE6VqE4WutbdyxFsG0w=",
+    "fA3kgknoEGWLtgr/5LZkglCrOJhb6gxX7EH9YZB8tfA=",
+    "03ot8ayiakmq79DDRKVDLR+zv2XzOTMkmkuQ/0GE3L4=",
+    "YpOGU7ojPFW7Gi7+71TINEKWtARHeVYuc1mnuW+E0xE=",
+    "w55XWOKzWztmjOqUoElINVje/7B0fPRgfvELGrvkxIc="
+  ],
+  "pack_id": "nist-ai-rmf",
+  "parameters": {
+    "detection_bound_fraction": 0.01,
+    "entropy_max": 6.5,
+    "entropy_min": 1.0,
+    "entropy_window_words": 256,
+    "epoch_size": 10000,
+    "epsilon_initial": 0.8,
+    "epsilon_max": 2.5,
+    "k_max": 0.888,
+    "max_grace": 6,
+    "max_output_words": 2000,
+    "spot_check_sample": 300
+  },
+  "regulation": "NIST AI 100-1 \u2014 Artificial Intelligence Risk Management Framework (AI RMF 1.0)",
+  "retention": {
+    "erasure": "Erasure applies to the retention store, never to the spine: deleting a spine leaf would break the root and is refused by the store's INSERT-only triggers.",
+    "note": "The retention period is a deployment choice recorded in the pack; the framework is voluntary guidance and fixes no statutory retention number.",
+    "rule": "Decision leaves are hash-only and retained for the pack's retention period; raw payloads live only in the retention store and may be erased on request without breaking the Merkle spine (the spine holds hashes, not text).",
+    "years": 10
+  },
+  "signatures": [
+    {
+      "operator_pubkey_b64": "3LE5RGlT8pAfOuAUWZVAZYgSaE6VqE4WutbdyxFsG0w=",
+      "signature_b64": "T3UvqpHWfrROF6U0jJtp4aBY3TWvYytzmqJ9KRWA7JXXsUXAK+CczXlLgWf39aVDA0q4+klTjuangKvLtbz5DQ=="
+    },
+    {
+      "operator_pubkey_b64": "fA3kgknoEGWLtgr/5LZkglCrOJhb6gxX7EH9YZB8tfA=",
+      "signature_b64": "+7u09yk9ngp5FC0zokwEbYNe6bQUIW0f8Hmwzd9vFfrRGPospP/DQ4Tme98wLDdUPpZ75FYiS84u80YIRxJuDA=="
+    },
+    {
+      "operator_pubkey_b64": "03ot8ayiakmq79DDRKVDLR+zv2XzOTMkmkuQ/0GE3L4=",
+      "signature_b64": "Biz+TFmubFORhLrcFpLCUG2VYrH8LKPxPdj2MVpvH24hTmrbGSim5STccgpRrdqYv/cl6rCGUI/NH9RcAjFJCA=="
+    }
+  ],
+  "supersedes": "1.0.0",
+  "timeline": {
+    "authority": "National AI Initiative Act of 2020",
+    "body": "National Institute of Standards and Technology",
+    "note": "Voluntary guidance; no certification exists against NIST AI 100-1. AI RMF 1.0 is under revision as of October 2026. The Generative AI Profile (NIST AI 600-1, July 2024) is out of scope for v1.0.0.",
+    "published": "2023-01-26"
+  },
+  "version": "1.1.0"
+}

@@ -1,0 +1,2 @@
+{"gen_ai.completion.0.content":"The capital of France is Paris.","gen_ai.prompt.0.content":"What is the capital of France?","gen_ai.request.model":"gpt-4o-mini","gen_ai.request.temperature":0.7,"gen_ai.response.finish_reasons":["stop"],"gen_ai.response.model":"gpt-4o-mini","gen_ai.response.risk_score":0.1425,"gen_ai.system":"openai","gen_ai.usage.input_tokens":120,"gen_ai.usage.output_tokens":45}
+payload_hash=8b242f5dfad195a9624b32b7ef4b65d0af76bf2aa2e0043edfabe9970481e62c

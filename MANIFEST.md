@@ -1,0 +1,173 @@
+# Core stage manifest — 168 files staged from the live tree
+# Upstream baseline: sealed 320-file zip 7ef5b1ee4db6b3e38ee0e9d1bff69d1b58b24ea823922868acc8732ce2837571
+# Auditor-fix files (il2_auditor.py, il2_fleet.py, il2_auditor_trust_boundary.md) carry live hashes: the sealed
+# 320 manifest predates the fix (see pilot/auditor_fix_record.md).
+# Format: <sha256>  <relpath>  # <provenance>
+3acb6c989f50be078298e8d37830b768240cdfb25230f5260f6052ae6e2e1ce1  dsse_test_helpers.py  # new addition, no 320-manifest entry
+8f3073170b616012d422781f017ddd038853af21fd16aace2be715d7975eb1d7  fleet_rekor_dsse_spec.md  # matches sealed 320 manifest
+b72314f193df11d37acdf48334e7a9501fc4e0bb5ced7d14355978e227fdade0  fleet_release_gate_spec.md  # matches sealed 320 manifest
+c638b710e78eb37368ff3d0a6542ae9d3f6bc968a696acf0359ccabb7f1294e4  fleet_signed_reports_provenance_spec.md  # matches sealed 320 manifest
+94880035d3880c5c3d2752765817d1dcf556f608520513c8bf8dfc0ab044c79b  fleet_super_checkpoint_spec.md  # matches sealed 320 manifest
+77a9e03975603782a5d99e3b4bd874797f90f6c70dc885616dccc1341d2b9609  fleet_trust_bundle_spec.md  # matches sealed 320 manifest
+b379c427d3583a9a0b2d201fa7db8fe3a6d26c9a9731869b256d89ed9fd75223  il2_anchoring.py  # matches sealed 320 manifest
+0cf7e11b62a781addadcf7ba3f46675e1260a749d5963821f7dd52db7b72b5e7  il2_attestations.py  # matches sealed 320 manifest
+904d8e5c8262d29eefcd8c9bb394ed6eaa4f4fcd8f7605a353fce3baff94801f  il2_auditor.py  # auditor-fix live hash (differs from sealed 320 manifest by design)
+c6e4b6f766335c1771c31f3f8e3a74e6b5f1d96cf3800448ef5cda223edba8dd  il2_auditor_trust_boundary.md  # auditor-fix live hash (differs from sealed 320 manifest by design)
+7261031c55623d07c6e2cc36832104d90456a2c0a6893bc233f7ec8da7670bfc  il2_containment.py  # matches sealed 320 manifest
+c9d43400224df67a5213fc8470f0ce72d05a8bfc9249c7eaaed91c3053375b39  il2_crypto.py  # matches sealed 320 manifest
+6013103cc3a691986d18820ec9ff489085306183d55331258980e26f08517eba  il2_fleet.py  # auditor-fix live hash (differs from sealed 320 manifest by design)
+9a4f3c7b11e2785b62ae2f952a1120611a8b27fbfe2be0588bde27b98a174810  il2_jurisdiction.py  # matches sealed 320 manifest
+c7b884c7afeee08fdc7a458b0dbc4c798c05cdcf81618c3942236127b9e07db1  il2_operator_failure.py  # matches sealed 320 manifest
+0adc2b004d9b0535fae8454f994844b0d8f8f01077ac67bb530affef9ffa3bbe  il2_overrides.py  # matches sealed 320 manifest
+8eb338a97abaa69d44307cdb037fb4368e804b168eb8cca82c2f790120d55c55  il2_scope.py  # matches sealed 320 manifest
+47be786c816da9c5549d1b05f6cec8e86a616db5afeb462a62464a8fabf35cf2  il2_sidecar_rs/.cargo/config.toml  # matches sealed 320 manifest
+112455d2de7af0f3ef8d62c028915050366764f987dd6f64dd460fdf2f5395e8  il2_sidecar_rs/Cargo.lock  # matches sealed 320 manifest
+5f910df08c73a8a951224129ba1d158c770fcc95cc277efe1cd5b83803f3f404  il2_sidecar_rs/Cargo.toml  # staged-copy edit (kernel drop: doc comments); live hash 421002cd6e0ff2e8096c8f89b6eb16581db6186b6a0e97a5f238f108d7bf40af
+d7cd36f17321006ca1ae5d5519b4b60632c6383e29538b1d501b217938b60725  il2_sidecar_rs/README.md  # staged-copy edit (kernel drop: prose + kernel section + test count + line-107 status fix); live hash 631cc155a6afce40718d8be9382d1fc2dc76fbf101d5bb997bb7f16e22099941
+9a571513fcb19daafc6cf6a46a4ae4b923e738f99ad185bf6176b41be13065c8  il2_sidecar_rs/build.rs  # matches sealed 320 manifest
+5266e660f2f918d5e8028accdf816acdddbd4ade4156c8ea02d29feac10af2fa  il2_sidecar_rs/examples/of_parity.rs  # matches sealed 320 manifest
+1d4a04ed871214074f2d4d79eb95fe07483e484ba92de7f55ea1068731385639  il2_sidecar_rs/live-fixtures/rekor_mock.py  # staged-copy edit (synthetic-mock header label + standalone sys.path fix); live hash edfce2fab0c444a9e0f1310caa8df0f9e445bf4d9a8d27fd659076dcc4c23742
+2649c625aff5de6d9f7886345a9934949e6b288437b01715f01506aa4183c99c  il2_sidecar_rs/live-fixtures/s3_mock.py  # staged-copy edit (synthetic-mock header label); live hash 3202a774951e8050569932a1776ad363da594c831dda3978934fdbc861521836
+e5cc0545f232bde807bd9394c2433322d1cd2cf42b060ceab2ac7329bc9cdaa2  il2_sidecar_rs/rust-toolchain.toml  # matches sealed 320 manifest
+563cc094e326c58ba242a205fe36056f95eefc155aec66b9d86de10328e073c6  il2_sidecar_rs/src/checkpoint.rs  # matches sealed 320 manifest
+64a3fb4d4faa4a45808e06fdc3636321c507379667d9038ce01816c2edb75cca  il2_sidecar_rs/src/config.rs  # matches sealed 320 manifest
+d2a83b554ae75b83875bef28d81d8d132f7d7fe2b4a505e95f34461b0c78615a  il2_sidecar_rs/src/crypto.rs  # matches sealed 320 manifest
+60e2043b67c62a7f5d6ad0aa76d4d222c2c51d57999c030e9f02bd35de5cdc5f  il2_sidecar_rs/src/genesis.rs  # matches sealed 320 manifest
+19fd646bfefd8097fd62044d10394a0e0f08290331b2630ec5f8a82fdf9d46a7  il2_sidecar_rs/src/gossip.rs  # matches sealed 320 manifest
+1b38c51434a140b3736399a54eaa030a4eba8f461aad6db73efe9f2fa6caa038  il2_sidecar_rs/src/governor.rs  # matches sealed 320 manifest
+72950a75509bbd9bb913b56e74cab40c92ae7bcb31c9d98f1bb14113506efdf7  il2_sidecar_rs/src/http.rs  # matches sealed 320 manifest
+d983dd311a28b2279a92f39f55df18fc221d80fab6ac7257dba70d6115bb703f  il2_sidecar_rs/src/http_client.rs  # matches sealed 320 manifest
+728c345e1e235d973255803c24a47a51061c6c3cb0065579c8855197e2830488  il2_sidecar_rs/src/keystore.rs  # matches sealed 320 manifest
+26ecf782ac17d415ac240ddc7c7313c9b7480a5e6596eaceeda0527b476611c4  il2_sidecar_rs/src/kms.rs  # matches sealed 320 manifest
+be4b58a0120f0ead12531a127e57c437b77778b9a5cd38f8da4380ed1a8898e9  il2_sidecar_rs/src/lib.rs  # staged-copy edit (kernel drop: pub mod kernel removed + doc comment); live hash 7378d2da5ee1f37a9ae39bbd8fffc3be97e34482fc1eaa04d86fb4c41462488f
+1f089ab2d57992fc394ad23a31bbda6b50b8d22cece93dfc40fd5f9b2fdf898f  il2_sidecar_rs/src/main.rs  # matches sealed 320 manifest
+6a429c9a6a27e3f01bbfb716f359fdaeb6c4cccec2525de467043e28cd6e33d2  il2_sidecar_rs/src/merkle.rs  # matches sealed 320 manifest
+b1e5246c8f69df8132fea089c62f9a4ff4875325e3c39022c236d23a6e9bd0fc  il2_sidecar_rs/src/operator_failure.rs  # matches sealed 320 manifest
+ac840f66991a2b44f1a258f66876d3cda2c4ecbe82feaf9fbae50fc37f40bf65  il2_sidecar_rs/src/otel.rs  # matches sealed 320 manifest
+2018c5bc710dfbd8bfb12158bc19ec42d0f77a6b08d99b1c182d3ecb0e0a629f  il2_sidecar_rs/src/outbox.rs  # matches sealed 320 manifest
+5baaebc3eb3d55696d166a789db156d8b3970e15689175b9f233b0712f5f0de0  il2_sidecar_rs/src/overrides.rs  # matches sealed 320 manifest
+de25df349a412f3d93f41a2a0714d71d1c31f32378993f98cf394d0edc1ce770  il2_sidecar_rs/src/pack.rs  # matches sealed 320 manifest
+7d2e16fb1ce1e91c4ff05f4e9eef79532ee145c10717c6729ace38b4403dae62  il2_sidecar_rs/src/pkcs11.rs  # matches sealed 320 manifest
+e4c8acb58c522501e953830025ba1c75859192f03e498b8266b2315e55b509ba  il2_sidecar_rs/src/rate_limit.rs  # matches sealed 320 manifest
+4d18c567eec78610530a7f1e72cea9dae3b51e4c2dbcd114ab03129160901ce8  il2_sidecar_rs/src/s3.rs  # matches sealed 320 manifest
+ec2045a403cff251c096536e901291ebf5c3f37e13200ed5887caeac02d5a34e  il2_sidecar_rs/src/scope.rs  # matches sealed 320 manifest
+6829f1d1802a13a5046224b7c4207a491303aebe1e6131d43b00c9e4c3391d30  il2_sidecar_rs/src/store.rs  # matches sealed 320 manifest
+d031cc7704860b0126be98f450325195957369a2941c8a64732c4b6d4dc186b7  il2_sidecar_rs/src/tsa.rs  # matches sealed 320 manifest
+1902221316d2b6388e0e0900f5f5b24407c44fa0200a3db0c94ba7bdcc56a17d  il2_sidecar_rs/src/vault.rs  # matches sealed 320 manifest
+dec1d187c96676eb1df27dba398b964f5737f8cecf82b2436d640f637b8e2df5  il2_sidecar_rs/src/witness.rs  # matches sealed 320 manifest
+2bfa4428d9f9f5f703261dce3f209b97d055728281d1288a43820d3da68bf2bd  il2_sidecar_rs/tests/oracle_parity_test.rs  # matches sealed 320 manifest
+86434e93c844272cd8450dad3c7a5ec65b63ec826bf0d48c7985aca1b07bec4a  il2_sidecar_spec.md  # matches sealed 320 manifest
+18dcada730b2ad3cb8965e633a730b24ecb191927963997a413a800f18b5809f  il2_staging_d2/evidence/s3_d3_export_merged.json  # new addition, no 320-manifest entry
+abd91d7bd63a21c3ed03a6dad201ffabe9a350e3473772a3d2722981961cd198  il2_staging_d4/evidence/d4_staging_export_merged.json  # new addition, no 320-manifest entry
+0c92f24d02c8ed767ed0f708b3db942cc1ca3d5ae80f773e25d97e870b18f822  il2_system/keys.py  # matches sealed 320 manifest
+01730f8557e67b242b02b267f9194dd12650dad633c74718f5b395082dfd5703  il2_system/pure25519.py  # matches sealed 320 manifest
+97a1d3f0b2511ecee78d789de8a537e70c060012f9bc37baee0f2018a1f92110  il2_verify_ui/build.js  # matches sealed 320 manifest
+78392086b038463c51e6831dbe8b26a86bf86ef427b4548ab515f4e934cc3f61  il2_verify_ui/build_fixtures.js  # matches sealed 320 manifest
+db551f6d1fdb136818d38bbba572666d341d29d832c93a3129b8425c06cf4b82  il2_verify_ui/build_pin_fixtures.py  # matches sealed 320 manifest
+fc881f33442a1279f2005beedf3162de58cb0f8c3b4b4a3859bde8564af68052  il2_verify_ui/golden_vector_d4_cp0.json  # matches sealed 320 manifest
+95a86695d582823f58e3825f248cd194b49b1fa9301184f9fe32f69e7b666755  il2_verify_ui/golden_vectors/README.md  # matches sealed 320 manifest
+db9e49703e33d7d3512b4c36756af3b815db67afa5be68e43a38ab912c5475b5  il2_verify_ui/golden_vectors/golden_vectors.json  # matches sealed 320 manifest
+7e07177428c05c3cab6b2b20bbb4de9df5dcee2cc0c3270abf3f971366dcbc47  il2_verify_ui/il2_verify_ui_spec.md  # matches sealed 320 manifest
+903858907a6b8f7d8e3cd921a8cee38bcae0b3fbe24ef8af0a908818ac7dca52  il2_verify_ui/package-lock.json  # matches sealed 320 manifest
+be8698e5edfb7018238d94581ff4de60775e34fde6c1720441897c53233e0036  il2_verify_ui/package.json  # matches sealed 320 manifest
+e06f5e8ecae57204e66ab1ec39ede82ae1c67211ba8cbac7f464ba118de7fefa  il2_verify_ui/src/template.html  # matches sealed 320 manifest
+4c536c0ffaeb4a510c0d532cf3cdc8013571fe0e1b43d9957653ea8d64bd6d03  il2_verify_ui/src/verify_core.js  # matches sealed 320 manifest
+17f6b88541a05081690ada956d039a58990b86c65a50aa0e0b7eda8fe30d2db4  il2_verify_ui/test_browser.js  # matches sealed 320 manifest
+93746a5c50d243173b91712214bd5fd11b0c970983a8ba77241b9da302426143  il2_verify_ui/test_bundles/audit_bundle_d2.zip  # matches sealed 320 manifest
+bedceea393196c7c8be41383bc0c6a186d23077957b30409f25f408f7fa36cf9  il2_verify_ui/test_bundles/audit_bundle_d3_rekor_only.zip  # matches sealed 320 manifest
+b57519d6f75c4d5e780078f91c9f98e6feade3bb00ac4bbcbc6f052c7f384c4c  il2_verify_ui/test_bundles/audit_bundle_d4.zip  # matches sealed 320 manifest
+216d94961e58c01dad814eaf13e4683c916af2d2b6084c1c7b46f316b8705c96  il2_verify_ui/test_bundles/audit_bundle_otel.zip  # matches sealed 320 manifest
+51ae06192a1245b8e026f81f0d0a340036580e07b2ba1c5119f00e4f6ca80aa5  il2_verify_ui/test_bundles/audit_bundle_s3d3.zip  # matches sealed 320 manifest
+a1dd37c0207c075935ec95904fe6444ee414f2c5f90d951b13ced0dd92b91e9b  il2_verify_ui/test_bundles/d4_broken_prev_hash.json  # matches sealed 320 manifest
+28f527fc14b2591a010d46d8fd3d569d47ebca183b383f169e67a183da0baa95  il2_verify_ui/test_bundles/d4_failures_dropped.json  # matches sealed 320 manifest
+41bcfde31c1a544d9b54cf5f3ef64510d26809fab8f2e97a79b327f35853c83f  il2_verify_ui/test_bundles/d4_float_flip.json  # matches sealed 320 manifest
+aa0fab28f7543992ef7f107ec955098aa4aed90e2b2d58b42ee9cf001c9d71a5  il2_verify_ui/test_bundles/d4_keybreak_synthetic.json  # matches sealed 320 manifest
+b6aeaf6f484e98d036d6bac7d3d0b99e36d66f80918c0bb3badc44e227032f3d  il2_verify_ui/test_bundles/d4_missing_rekor_entry.json  # matches sealed 320 manifest
+a7f43f721549883ccb824a882c38f21f4443f476931216c4b1d95c478fa506f8  il2_verify_ui/test_bundles/d4_tampered_leaf.json  # matches sealed 320 manifest
+c60bee3128954dbd7f6bc920877cd397b8e6fe0cbd2f625a8d35224c3b1d7576  il2_verify_ui/test_bundles/d4_tsa_token_tamper.json  # matches sealed 320 manifest
+c9c9df6a59ffc0ad04c116027cfd56b255995890d0ed1a9afa048f475872ca26  il2_verify_ui/test_bundles/failures_clean.json  # matches sealed 320 manifest
+e62d1d8f93073d09abdb191bd5c038da0533929dac21889cce64b86a7705fd40  il2_verify_ui/test_bundles/failures_malformed.json  # matches sealed 320 manifest
+ca3439eeac95ac6bebbfe91b92e2810353dfac29d65dd213a019871ee302c2f7  il2_verify_ui/test_bundles/pinned_bundle.json  # matches sealed 320 manifest
+1c2550f7cfee87b7a94751d6a2e11ea6cafc480d9156764d1be510e711381013  il2_verify_ui/test_bundles/pinned_failures_clean.json  # matches sealed 320 manifest
+866bb49b8e5c4af1b6c6edc1451446d039457d69b4369bfee0b8ce6a0c538701  il2_verify_ui/test_bundles/pinned_failures_tampered.json  # matches sealed 320 manifest
+0aca12374453096a95eb763c710138e9d6eb27682daf1ed676e0d68de9a77aef  il2_verify_ui/test_core.js  # matches sealed 320 manifest
+d392962b8b4100fb95c813f11e7ad2d84f042bca6739b4dd0e11c8713fa793f8  il2_verify_ui/test_golden.js  # matches sealed 320 manifest
+c424582a6eea57342bd8b55fcb287858c76c83fd9271858ff25a372b810af552  il2_verify_ui/test_incidents.js  # matches sealed 320 manifest
+300fbe580322cb48377462dc1aea214d6be721f5259fa3c0676c868dc6cc6831  il2_verify_ui/test_transitions.js  # matches sealed 320 manifest
+391f4bbd950a6a98f37e4f46de6cdb2218355ccb46251abac6b2a798ab7e9a9c  il2_verify_ui/test_transitions_parity.py  # matches sealed 320 manifest
+8347bf0348d42d01b52b0283ccbf795c29d3dbd79f2e771f393620f72a1cd153  operator_failure/README.md  # matches sealed 320 manifest
+348ca98f8d86a362ba3efd9eb8deea79a32c3dc0d69f1dd238bac4f71c4a250b  operator_failure/check_catalog_n22_n30.py  # matches sealed 320 manifest
+a0833ad03b6d4d8245302152e4fcea004758a7df0a75cb1f23a7e8ae567047e7  operator_failure/generate_vectors.py  # matches sealed 320 manifest
+26750b55b95d13b82468a5c0ead62ff56bb5c4a4dfab2773a448a6c8c09525f1  operator_failure/golden_vectors.json  # matches sealed 320 manifest
+2e15042142120a5d7b70b4767308440b83a525cc4594b965efb65d3cb93b65a7  operator_failure/run_vectors.sh  # matches sealed 320 manifest
+b33222a57c3eedc0eb747f680be80f4c649f79c834e858e2396fc0cf58af1a67  operator_failure_spec.md  # matches sealed 320 manifest
+734d47dd924de8b37d076f2a3501f1f753e6c94029c6ece7676cf27eb70e3c9e  otel_adapter/digest_check.py  # matches sealed 320 manifest
+e6f817957491ca37bc8696034bf239b76383f38362c0641a41e9b0280a8a8e96  otel_adapter/generate_otel_parity_fixtures.py  # matches sealed 320 manifest
+856468d45c904a071412376e0d1e8815dc846c758083188e151bc9484f40f3ab  otel_adapter/oracle_expected.txt  # matches sealed 320 manifest
+e6c2219107230c2d4860cecb02704b7cfbd1b8e684c8f7ab14c4cadf211b3311  otel_adapter/oracle_sample_span.json  # matches sealed 320 manifest
+f2ddf7ba32cedf178247c71d959d48de7b8c950430b9fdb45bfa10df7f641f75  otel_adapter/oracle_smoke_test.py  # matches sealed 320 manifest
+b7d8fe80b26443bf608c9a275c03b3d6b890325ef1fc8363b39b02e42296c93e  otel_adapter/otel_ingress_spec.md  # matches sealed 320 manifest
+03ef661a28bb98920a41a7bb789a2986df1e2e3544a20aeb18877cf7f828c680  otel_adapter/otel_parity_fixtures/01_traces_valid.json  # matches sealed 320 manifest
+2bec658d84ce733e289115b65e7c43861af8b2e26fa405ae5313aecc7d781147  otel_adapter/otel_parity_fixtures/02_logs_genai_and_non_genai.json  # matches sealed 320 manifest
+392411674dfeb4a61eb3b52bd168dcb9c31008b64804f8bca13ad7843de1018e  otel_adapter/otel_parity_fixtures/03_metrics_deferred_400.json  # matches sealed 320 manifest
+5f02abf93324a5f31ba9b3422f5674a9d4127b40267445fc0212742c8057a56f  otel_adapter/otel_parity_fixtures/04_bad_schema_400.json  # matches sealed 320 manifest
+ae0359f9c42496bb16c13db357803aaa923d9bb767a75e8c9fe0605a6156067b  otel_adapter/otel_parity_fixtures/05_malformed_json.txt  # matches sealed 320 manifest
+c7a241167a4e437f6a9f3e63879bfc609c5370cdd29bd897b791ca474b3b688e  otel_adapter/otel_parity_fixtures/oracle_expected.json  # matches sealed 320 manifest
+2bfa4428d9f9f5f703261dce3f209b97d055728281d1288a43820d3da68bf2bd  otel_adapter/tests/oracle_parity_test.rs  # matches sealed 320 manifest
+5f00ed922bc47494a57fdcc288e11b8d2e3eae6991cd5834004fd6b4690b4d8e  otel_adapter/tests/oracle_parity_test_jsonl_v1.rs  # matches sealed 320 manifest
+8cde4412bf9a75d25735fa793d187b8c2174aa9bb53ca564ee767f4997a9180c  otel_adapter/verify_otel_parity.py  # matches sealed 320 manifest
+38465ac186e0eba447a00d4a16c68d42795259d9170a31ff14fd381f9a833580  packs/eu_ai_act_v1.json  # matches sealed 320 manifest
+a8fcf0dc5f55174481563a8dfb79cce408f7911cba46561a3185b778455f4876  packs/il2_scope_gate_v1.json  # matches sealed 320 manifest
+c22de9bf9afda215571e8565c5314664d6713463878986b1dfd2b62aad612c1c  packs/iso_iec_42001_v1.json  # matches sealed 320 manifest
+9a58d32638c59f60b1696dbb4c9180001f9c24afe6638dd641cb4194d9de47d8  packs/nist_ai_rmf_v1.json  # matches sealed 320 manifest
+5eb65cc7ea66b37882d17c709b04046fff8ac58f489d2e719dc5defdbeaf3af5  rm9_d4_proof_fixture.json  # matches sealed 320 manifest
+ce08f096286d56f663f57120106c1dd91a1ccbe41cad088e2947ba66e69333d8  test_il2_anchoring.py  # matches sealed 320 manifest
+5fba8d8ce38106f9c3dd8b421702e2efe489ed2d0ad59b289a608238047f2ff9  test_il2_anchoring_fleet.py  # matches sealed 320 manifest
+84dada3509934669a37116b78f421648b9bdeb1fbecaa567c174341af90cfefc  test_il2_anti_entropy.py  # matches sealed 320 manifest
+b34445d6eb1dd238c52a17215a0770f117f2d8e96374e99667322eee5e039844  test_il2_attestation_anchoring.py  # matches sealed 320 manifest
+22883e12fb601ef67d02e2e8bdcdc2528ca08358ce7bcaac071d43c953902480  test_il2_attestation_cross_track.py  # matches sealed 320 manifest
+8351e29f90b846bf557c8d86a839225ddbe3240c5e4adb38a9cc1819845e6c06  test_il2_attestations.py  # matches sealed 320 manifest
+644c8f5864c4b1622c330d9eea1ecb136d453f3714043f99ff610c41136c1831  test_il2_auditor.py  # matches sealed 320 manifest
+28ee280ab4344c37f78dc7da4c3ffea1ccd9d042f5a19a7e77e57c6b2a94d150  test_il2_auditor_overrides.py  # matches sealed 320 manifest
+5a7a2b0935d9a611ed39ae093999e50bc857d1557873d058f4ab1eed05765cc2  test_il2_certification_page.py  # matches sealed 320 manifest
+fc9720dc34e98c425211df801234f0b17f9cdd781d768a4daf3bee0301760379  test_il2_checkpoint_cross_track.py  # matches sealed 320 manifest
+01318646f3618585f7988c00b6390b49d4a306b7e4d0ce63be81953704373204  test_il2_containment.py  # staged-copy edit (section 14 skip-guard); live hash b9af733ca56c299f3818dc0a9e8d0b7c48726b0cd0485484ba959576e66db811
+6c30ce48390fcc0ac62e5ab16eb2cd59bfea7aeac4a3269e0e12fcf4c52d15f5  test_il2_crypto_agility.py  # matches sealed 320 manifest
+70e4be2f38c72a9b32775373fec3f3a2e9ce1e38364b9fd0bb8b3057f8510fa9  test_il2_dynamic_membership.py  # matches sealed 320 manifest
+76fc2da31304b973319f850e28e08295b0855f33858d041ac434fbd03aca81aa  test_il2_evidence.py  # matches sealed 320 manifest
+d932fff75a3428d41a3017d8ac84c8dfc8f4c2027559fff8743b965cf866042f  test_il2_export.py  # matches sealed 320 manifest
+a56b66c88f5fa904be152e643cd9e2ddfa0762c3d0f81ed0b0c655197fa543c4  test_il2_filtered_export.py  # matches sealed 320 manifest
+744a150030542d0fe9c9261e5901108d787d6d7e5deae3f9ec6c464533ce4bfa  test_il2_fleet.py  # matches sealed 320 manifest
+a185b2308fe58ce5565df2319c6e62ecfc4742f1f6efa7c9159d38154ea5114d  test_il2_gateway_auth.py  # matches sealed 320 manifest
+fa689ac585f5a8ecf9c8d72369ce1551bf2fa113428a33ef5303d64b2e270e38  test_il2_governance_witness.py  # matches sealed 320 manifest
+89ed5720651e3fa2a30cf134e3af17f6e95934f9eb5a070f8d4cfb3cb0d91109  test_il2_iso42001.py  # matches sealed 320 manifest
+c84494b245c434930d126d8cff16e874e12816b87b070b5be340b68ba1cbedaf  test_il2_jurisdiction.py  # matches sealed 320 manifest
+18aeaa930f8ffb3716b036b329df5261f47f45abe1b410541280c60377f55ba5  test_il2_live_cold.py  # matches sealed 320 manifest
+616ad31218cab02974e8337c77d2cfdfc1eedcda086875b52488e9aecb83880e  test_il2_membership.py  # matches sealed 320 manifest
+1107c4f59d198ee6e43d215c3b1d31b4d8343a4e7dc71ba4a4ec5a0c52cb9ed2  test_il2_multi_tsa.py  # matches sealed 320 manifest
+627aa7eb0461302b8a98187cf993c665100b59cde532d7e49fecc26fca099438  test_il2_multi_witness.py  # matches sealed 320 manifest
+5343521b5b6bc23d89845f420e8f960945bf462982cf9b34725480ccbb52d54a  test_il2_nist_ai_rmf.py  # matches sealed 320 manifest
+8d47214b3921d903832804ef2cee48570c01df7369ff0c3e14ff8c74cb036fe9  test_il2_operator_failure.py  # matches sealed 320 manifest
+46a448c866e9a11789b9567e83086d27331de75afc307c22237ba15ad6abdbae  test_il2_overrides.py  # matches sealed 320 manifest
+979cc5652ded936d930e20d78db49805041a548e0f0b1bd476a477817baa281d  test_il2_pack_pipeline.py  # staged-copy edit (_rules() fixture inlined); live hash 427ca751c20bbf8c560f29cb3cc728042a6d97273a5b85e6f53a80963d6dd8f4
+6928d53e5868d169c1e1ad3f3fb8f38ecba9d12680734c4284213e7ee434eb82  test_il2_packaging.py  # staged-copy edit (packaging skip); live hash 276bb9a4ddf5fada6ee0794722b7bd975d36d9df0a6bbdfe5886f437558b770d
+1547bd283707eb9a7ba7442902c96d82fcb4a162da59fe7a3bc8e9d98fa3634d  test_il2_rate_limiting.py  # matches sealed 320 manifest
+62683dee0708e183822b755293d9034dd81092d2f866cb428c9de8ff6e565b0f  test_il2_replay.py  # matches sealed 320 manifest
+3193c932ff5fc44585a787156dd9ea297c7f9fd02a2d010a5638a0c4f10cbcbf  test_il2_rfc3161.py  # matches sealed 320 manifest
+fbec00d3419f6ee9c3e5ca06246a6ea67173215e2b51165fc62af98e11b513e6  test_il2_scope_auditor.py  # matches sealed 320 manifest
+617b473017af82b2fbb842e562bd3b31b5438dd8145adbddad5ec6634888da2c  test_il2_scope_pack.py  # matches sealed 320 manifest
+d7c3b1b1b40f13ccbfdead648b628593f12fd88e5814847c772d863da42dd2de  test_il2_signed_operator_authorization.py  # matches sealed 320 manifest
+f71413bc4b982fcbafd60c5fdcd779606720c086febe9b217cfbdaea1747ef8e  test_il2_signed_reports.py  # matches sealed 320 manifest
+77251168e1f03735e1d78d06dd2cb993fc17203ff212029c1cd1aec1637eeaff  test_il2_standalone_verifier.py  # matches sealed 320 manifest
+9e0a5e618ed43ec6465e8ee7abdf58c95fd6506eb0b41f5670f6ee4a6fbb39bd  test_il2_stress_fuzz.py  # matches sealed 320 manifest
+9f293b4a31ed868e6df0908cd969a488316f787ebb732f1dbd333768ba11b7a2  test_il2_stress_inversion.py  # matches sealed 320 manifest
+5fc7bfcc71ba16ea8f0b46cb5047afe76ea50c57029aee8094c4ac4fb2093db9  test_il2_super_checkpoints.py  # matches sealed 320 manifest
+6f56771e1b78fed08ad33840a4a25cd8422d77c4b3170181453c609ce784596b  test_il2_tenant.py  # matches sealed 320 manifest
+179d1384816089e68733f7f4fd4de751a4366ded37a647133ebc29359f3f278b  test_il2_trust_bundle.py  # matches sealed 320 manifest
+72a8f1b28e819f1ef33e1d32afbf770b110403fd429fbec97d0daa4bf4eb94c1  test_il2_witness.py  # matches sealed 320 manifest
+bd7930203dba3f53a1ed7e4eae9c12c72a8c521b29b52e132997f9baba514775  test_il2_witness_production.py  # matches sealed 320 manifest
+1de7dd28ccc4131f069e30f938567dc390d92ca8a9b31e7c8592b317ff3f45cb  tools/check_operator_failure_parity.py  # matches sealed 320 manifest
+79b3257265f55022f7b3afa5465ca0e95d9bdabdd10cf12fe2920c73f36140f8  tools/il2_doctor.py  # matches sealed 320 manifest
+80942d587dd31b9dea101bc69389ade5fa71e5da800783b8890a1e39b514233f  tools/make_certification_page.py  # matches sealed 320 manifest
+c01bf494899fd42439e5d109977c3cdb4b4fa8841d35ecf774335786824da7ed  tools/release_gate.sh  # matches sealed 320 manifest
+d248220973fe789333ad03f7d4f13edfa8de82dfea336eff31436c16fa23e48d  tools/test_il2_keygen.sh  # matches sealed 320 manifest

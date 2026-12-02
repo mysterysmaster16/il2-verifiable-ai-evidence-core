@@ -1,0 +1,76 @@
+{
+  "policy_pack_id": "oracle-parity-v1",
+  "trace_dropped_records": 0,
+  "logs_dropped_records": 0,
+  "expected_leaf_count": 2,
+  "leaves": [
+    {
+      "seq": 1,
+      "signal_kind": "trace_span",
+      "canonical_json_ascii": "{\"attributes\":{\"api_key\":\"[REDACTED:sha256:8c4ccbf9ee8eebb0]\",\"containment_state\":\"client_claimed_safe\",\"gen_ai.request.model\":\"gpt-4o-mini\",\"gen_ai.system\":\"openai\",\"previous_witness_hash\":\"sha256:client_spoofed_ancestry\",\"prompt\":\"[REDACTED:sha256:a2cfeb97da0e0a74]\",\"risk_score\":0.01,\"test.float_pi_tail\":5.341739,\"test.float_whole\":5.0,\"test.int_120\":120,\"test.int_5\":5},\"parent_span_id\":\"0000000000000001\",\"policy_pack_id\":\"oracle-parity-v1\",\"resource_attributes\":{\"deployment.environment\":\"staging\",\"service.name\":\"il2-sidecar-oracle-test\"},\"schema_version\":\"il2.otel.leaf.v1\",\"scope_name\":\"il2.genai.tracer\",\"seq\":1,\"signal_kind\":\"trace_span\",\"source_trust\":\"client_asserted_untrusted\",\"span_id\":\"00f067aa0ba902b7\",\"span_name\":\"gen_ai.chat.completion\",\"timestamp_ns\":1764345600123456000,\"trace_id\":\"4bf92f3577b34da6a3ce929d0e0e4736\"}",
+      "leaf_sha256": "32424f46e858bd173a161b5eb3db7d4a5f1a8372f20b9117925982a873b2bcb9",
+      "redacted_record": {
+        "schema_version": "il2.otel.leaf.v1",
+        "signal_kind": "trace_span",
+        "trace_id": "4bf92f3577b34da6a3ce929d0e0e4736",
+        "span_id": "00f067aa0ba902b7",
+        "parent_span_id": "0000000000000001",
+        "span_name": "gen_ai.chat.completion",
+        "timestamp_ns": 1764345600123456000,
+        "scope_name": "il2.genai.tracer",
+        "resource_attributes": {
+          "service.name": "il2-sidecar-oracle-test",
+          "deployment.environment": "staging"
+        },
+        "attributes": {
+          "gen_ai.system": "openai",
+          "gen_ai.request.model": "gpt-4o-mini",
+          "test.int_120": 120,
+          "test.int_5": 5,
+          "test.float_pi_tail": 5.341739,
+          "test.float_whole": 5.0,
+          "prompt": "[REDACTED:sha256:a2cfeb97da0e0a74]",
+          "api_key": "[REDACTED:sha256:8c4ccbf9ee8eebb0]",
+          "containment_state": "client_claimed_safe",
+          "risk_score": 0.01,
+          "previous_witness_hash": "sha256:client_spoofed_ancestry"
+        },
+        "seq": 1,
+        "policy_pack_id": "oracle-parity-v1",
+        "source_trust": "client_asserted_untrusted",
+        "leaf_sha256": "32424f46e858bd173a161b5eb3db7d4a5f1a8372f20b9117925982a873b2bcb9"
+      }
+    },
+    {
+      "seq": 2,
+      "signal_kind": "genai_log",
+      "canonical_json_ascii": "{\"attributes\":{\"completion\":\"[REDACTED:sha256:70a8c5b2dd277423]\",\"gen_ai.operation.name\":\"tool_call\",\"gen_ai.request.temperature\":0.75,\"gen_ai.usage.output_tokens\":42},\"body\":{\"gen_ai.event.name\":\"choice\",\"status\":\"ok\"},\"policy_pack_id\":\"oracle-parity-v1\",\"resource_attributes\":{\"service.name\":\"il2-sidecar-oracle-test\"},\"schema_version\":\"il2.otel.leaf.v1\",\"seq\":2,\"severity_text\":\"INFO\",\"signal_kind\":\"genai_log\",\"source_trust\":\"client_asserted_untrusted\",\"span_id\":\"00f067aa0ba902b7\",\"timestamp_ns\":1764345601500000000,\"trace_id\":\"4bf92f3577b34da6a3ce929d0e0e4736\"}",
+      "leaf_sha256": "02cd5504114282812562d137c9ab960652a21a54164b47f1dff73a1a535b4e5a",
+      "redacted_record": {
+        "schema_version": "il2.otel.leaf.v1",
+        "signal_kind": "genai_log",
+        "trace_id": "4bf92f3577b34da6a3ce929d0e0e4736",
+        "span_id": "00f067aa0ba902b7",
+        "timestamp_ns": 1764345601500000000,
+        "severity_text": "INFO",
+        "resource_attributes": {
+          "service.name": "il2-sidecar-oracle-test"
+        },
+        "attributes": {
+          "gen_ai.operation.name": "tool_call",
+          "gen_ai.usage.output_tokens": 42,
+          "gen_ai.request.temperature": 0.75,
+          "completion": "[REDACTED:sha256:70a8c5b2dd277423]"
+        },
+        "body": {
+          "gen_ai.event.name": "choice",
+          "status": "ok"
+        },
+        "seq": 2,
+        "policy_pack_id": "oracle-parity-v1",
+        "source_trust": "client_asserted_untrusted",
+        "leaf_sha256": "02cd5504114282812562d137c9ab960652a21a54164b47f1dff73a1a535b4e5a"
+      }
+    }
+  ]
+}

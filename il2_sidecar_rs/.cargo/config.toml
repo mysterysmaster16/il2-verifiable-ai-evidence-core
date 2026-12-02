@@ -1,0 +1,6 @@
+# Cross-compilation linker for the ARM edge target. The aarch64 stdlib
+# alone is not enough: linking needs the target gcc (apt:
+# gcc-aarch64-linux-gnu). Without this, cargo invokes host `cc` and
+# the link fails.
+[target.aarch64-unknown-linux-gnu]
+linker = "aarch64-linux-gnu-gcc"

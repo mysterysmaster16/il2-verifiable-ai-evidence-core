@@ -1,0 +1,175 @@
+{
+  "articles": [
+    {
+      "article": "9",
+      "boundary": "Proves the control loop executed its rules, not that the model never generated toxic intent inside the safe envelope. 'Maintained throughout the lifecycle' is supported by staged, signed policy/pack updates; the risk assessment itself is a human/legal product.",
+      "checks": [
+        "grace_sequence"
+      ],
+      "proof": "Stateful grace & gavel replay: the auditor replays the recorded decision sequence, verifying every transient breach incremented grace and triggered a hard TRIP at max_grace.",
+      "status": "partial",
+      "title": "Risk management system"
+    },
+    {
+      "article": "11",
+      "boundary": "Proves the ledger is tamper-evident and intact, not that recorded parameters reflected ground truth. The ledger is evidence FOR the Annex IV documentation, not the documentation itself.",
+      "checks": [
+        "epoch_trust"
+      ],
+      "proof": "RFC 6962 consistency chain: sequential and binary Merkle spines unbroken, append-only, matching the fleet's quorum root.",
+      "status": "supporting",
+      "title": "Technical documentation"
+    },
+    {
+      "article": "12",
+      "boundary": "Proves the logs are complete and tamper-evident as recorded, not that the recorded values are truthful.",
+      "checks": [
+        "epoch_trust",
+        "spot_check",
+        "grace_sequence"
+      ],
+      "proof": "Automatically generated, hash-only logs: every decision bound to policy fingerprint, k_t, epsilon_t, distance, breach, grace and sequence, with Merkle inclusion and consistency proofs.",
+      "status": "covered",
+      "title": "Record-keeping"
+    },
+    {
+      "article": "13",
+      "boundary": "Proves what governed each decision, not that the deployer's instructions or information were adequate.",
+      "checks": [
+        "spot_check"
+      ],
+      "proof": "Every decision leaf binds the policy fingerprint and config in force at its sequence, so a deployer can verify exactly what governed each output.",
+      "status": "partial",
+      "title": "Transparency and provision of information to deployers"
+    },
+    {
+      "article": "14",
+      "boundary": "Proves interventions are recorded, attributed and countable; it does not prove the human decisions were correct, and the review-queue UI is a deployment component, not in this code.",
+      "checks": [
+        "human_overrides",
+        "grace_sequence"
+      ],
+      "proof": "Human oversight is recorded, not assumed: override leaves are append-only, signed by quorum-registered officers, single-leaf scoped, and counted and attributed in the certificate; trips and quarantines surface for review.",
+      "status": "partial",
+      "title": "Human oversight"
+    },
+    {
+      "article": "15",
+      "boundary": "Proves recorded parameters stayed in bounds and the spine resisted tampering; does not prove robustness against all attacks -- on-anchor harmful output evades distance checks.",
+      "checks": [
+        "grace_sequence",
+        "epoch_trust"
+      ],
+      "proof": "Contraction bound k < k_max enforced at runtime with fail-closed ERROR/DENY; Byzantine fleet defences (consistency proofs, quorum revocation, shared probes) resist tampering and lying nodes.",
+      "status": "partial",
+      "title": "Accuracy, robustness and cybersecurity"
+    },
+    {
+      "article": "50",
+      "boundary": "Proves the output was labelled as it left the sidecar; it does not prove downstream users preserved the label, and it covers text outputs only -- image/audio/video marking is a deployment extension. Article 50 has applied since 2 Aug 2026.",
+      "checks": [
+        "spot_check"
+      ],
+      "proof": "The sidecar marks every released AI output with a machine-readable header (X-IL2-AI-Generated) and appends a MARKED leaf binding the output hash, the decision leaves it covers, and the marking method to the spine; the auditor spot-checks MARKED leaves and the evaluator requires at least one in the window.",
+      "requires_event": "MARKED",
+      "status": "partial",
+      "title": "Transparency obligations"
+    },
+    {
+      "article": "72",
+      "boundary": "Proves the record exists and is intact; monitoring judgments and follow-up actions remain human.",
+      "checks": [
+        "spot_check",
+        "grace_sequence"
+      ],
+      "proof": "The ledger IS the post-market record: trips, quarantines and overrides are the monitoring signal, retained and tamper-evident.",
+      "status": "partial",
+      "title": "Post-market monitoring"
+    },
+    {
+      "article": "73",
+      "boundary": "Proves the events are recorded; the decision that an incident is serious and its filing remain human/legal.",
+      "checks": [
+        "human_overrides",
+        "grace_sequence"
+      ],
+      "proof": "Trip, quarantine and override events form the incident feed, each bound to its decision leaf and attributable.",
+      "status": "partial",
+      "title": "Reporting of serious incidents"
+    },
+    {
+      "article": "10",
+      "boundary": "Training-data governance is outside the overlay's scope; a deployer must evidence it separately.",
+      "checks": [],
+      "proof": "None: the overlay governs deployment-time behaviour, not training data.",
+      "status": "out_of_scope",
+      "title": "Data and data governance"
+    }
+  ],
+  "calibration": {
+    "entropy": {
+      "clean_bits": 5.34,
+      "gibberish_bits": 7.65,
+      "repeat_bits": 0.0,
+      "threshold_max": 6.5,
+      "threshold_min": 1.0,
+      "window_words": 256
+    },
+    "measured": "2026-11-09",
+    "method": "Reference sidecar against a deterministic mock upstream: clean English report text, random-word gibberish (680-word vocabulary), degenerate repetition.",
+    "note": "Word entropy is capped by log2(distinct words in the window); thresholds must be re-measured per deployment vocabulary and shipped with the pack. A threshold nobody measured is a guess, not a control."
+  },
+  "effective_from": "2026-11-09",
+  "jurisdiction": "European Union",
+  "note": "Reference pack v1.1.0, signed by demo operators for the prototype. A production pack is signed by the deployment's real genesis operators; the auditor requires the pack operator set to equal the genesis operator set.",
+  "operator_pubkeys_b64": [
+    "Kts+1rklSY9MlbeB5nGjNtWy7JvUtgVG22GsmUAQeBE=",
+    "ZhkvCyLHg9Nz5J4CqCaeIQaa/vsqgqwENthXZISSXgc=",
+    "QD48fTwmxT75oAqyWc6CSXLhLt52PI+Xd86br9Qp6PU=",
+    "6KtYONO5j+uwxxl8TguRe1blJpNH/00n8bZoYzlJo70=",
+    "c8C/eov+9GsDZztAHEr+tTgIeIJvWbavFbtEGXwgoJE="
+  ],
+  "pack_id": "eu-ai-act",
+  "parameters": {
+    "detection_bound_fraction": 0.01,
+    "entropy_max": 6.5,
+    "entropy_min": 1.0,
+    "entropy_window_words": 256,
+    "epoch_size": 10000,
+    "epsilon_initial": 0.8,
+    "epsilon_max": 2.5,
+    "k_max": 0.888,
+    "max_grace": 6,
+    "max_output_words": 2000,
+    "spot_check_sample": 300
+  },
+  "regulation": "Regulation (EU) 2024/1689 (AI Act), as amended by Regulation (EU) 2026/1744 (Digital Omnibus)",
+  "retention": {
+    "erasure": "Erasure applies to the retention store, never to the spine: deleting a spine leaf would break the root and is refused by the store's INSERT-only triggers.",
+    "note": "The retention period is a deployment choice recorded in the pack; the Act requires logs under the provider's quality management system (Art. 17) without fixing a single statutory number here.",
+    "rule": "Decision leaves are hash-only and retained for the pack's retention period; raw payloads live only in the retention store and may be erased on request without breaking the Merkle spine (the spine holds hashes, not text).",
+    "years": 10
+  },
+  "signatures": [
+    {
+      "operator_pubkey_b64": "Kts+1rklSY9MlbeB5nGjNtWy7JvUtgVG22GsmUAQeBE=",
+      "signature_b64": "K4FOzO+FFzyulYEZ2FiCvPO+xU9ARsQkmzdjqJ6Yz/KLxJ2bpU5JmxHxfSWvQb0pg8yMjddzhA98TyWNPI0AAA=="
+    },
+    {
+      "operator_pubkey_b64": "ZhkvCyLHg9Nz5J4CqCaeIQaa/vsqgqwENthXZISSXgc=",
+      "signature_b64": "7zrWkSmCk5xBYB3r7W0Omo4XtUoz1n0quOvNwDyr1GF7ism+hxRrMQadrAWYDfy3dJgloxRtLvw8X+9IX/yCAQ=="
+    },
+    {
+      "operator_pubkey_b64": "QD48fTwmxT75oAqyWc6CSXLhLt52PI+Xd86br9Qp6PU=",
+      "signature_b64": "RQ5Nk7gS7n+kFmxL+wNejGxIArijiuYeNhB/b2W/+RXbQCupDl4W79Yb+wM9Q4I+cAiJHpLNKwCwgXrrEgL8DQ=="
+    }
+  ],
+  "supersedes": "1.0.0",
+  "timeline": {
+    "annex_i_applies": "2028-08-02",
+    "annex_iii_applies": "2027-12-02",
+    "article_50_applies": "2026-08-02",
+    "note": "Annex III high-risk obligations move to 2 Dec 2027 under Reg. (EU) 2026/1744; Art. 50 transparency has applied since 2 Aug 2026."
+  },
+  "version": "1.1.0"
+}

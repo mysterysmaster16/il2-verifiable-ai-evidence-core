@@ -1,0 +1,83 @@
+{
+  "pack_id": "il2-scope-gate",
+  "kind": "scope",
+  "version": "1.0.0",
+  "jurisdiction": "deployment",
+  "regulation": "IL\u00b2 scope gate \u2014 deployment client profiles",
+  "effective_from": "2026-11-09",
+  "supersedes": null,
+  "scope_gate": {
+    "version": 1,
+    "default_action": "DENY",
+    "profiles": [
+      {
+        "profile_id": "pharma-qa-doc-assistant",
+        "client_fp": [
+          "sha256:8dfc3d21b04efb34d2626c18d2351dfd541e15766a24d0132ee498191969477f"
+        ],
+        "scope_class": "NON_CRITICAL",
+        "allowed_endpoints": [
+          "/v1/chat/completions"
+        ],
+        "allowed_models": [
+          "model-a"
+        ],
+        "require_declared_use": true,
+        "allowed_uses": [
+          "sop_drafting",
+          "document_search"
+        ],
+        "forbidden_uses": [
+          "batch_release",
+          "process_control"
+        ],
+        "on_model_mismatch": "DENY",
+        "oversight_role": "process_sme"
+      },
+      {
+        "profile_id": "bank-customer-faq",
+        "client_fp": [
+          "sha256:e6d053cfefda6b80869597b6c21bb39454746c370b6e367c4e07ef9b55ec7115"
+        ],
+        "scope_class": "NON_CRITICAL",
+        "allowed_endpoints": [
+          "/v1/chat/completions"
+        ],
+        "allowed_models": [
+          "model-a"
+        ],
+        "require_declared_use": false,
+        "allowed_uses": [
+          "faq_answering"
+        ],
+        "forbidden_uses": [
+          "credit_decision"
+        ],
+        "on_model_mismatch": "FLAG",
+        "oversight_role": "risk_officer"
+      }
+    ]
+  },
+  "note": "Scope profiles are deployment-specific client bindings. The rules are signed by the same operator quorum as the jurisdiction packs; the sidecar refuses to start on a pack whose quorum does not verify. A scope change is a new pack version, never an unsigned file edit. Demo operators only: a production pack is signed by the deployment\u2019s real genesis operators.",
+  "operator_pubkeys_b64": [
+    "ms3bRBAaQXhfIJrFz21OhOqjcyxOU1DCiKoxXMazJ0s=",
+    "5NznexSacR5DJHWVFldWk4pT239nxvTwbj4ihoYvwq0=",
+    "iDRujFwyqOiKxAYgC5SVINStk5cuF27dIglRwdk5xQc=",
+    "lGsFI5lfXQrEsqiyP9Af+v1Wbowk2ghSYdxyCdB2Ado=",
+    "G8P+jkIdnBZcgFTmunHLpWkzOo6wXc1Qso15/jmW5xc="
+  ],
+  "signatures": [
+    {
+      "operator_pubkey_b64": "ms3bRBAaQXhfIJrFz21OhOqjcyxOU1DCiKoxXMazJ0s=",
+      "signature_b64": "QkDNPt8QnBACsFDCRUJaiLtVarsKmGCOQzQDewHnph4p20MWYe/nY0L7s7FxczuFhRy4gqL6xVQWukuw4JQxAw=="
+    },
+    {
+      "operator_pubkey_b64": "5NznexSacR5DJHWVFldWk4pT239nxvTwbj4ihoYvwq0=",
+      "signature_b64": "ozlaHXiGU0lLIskKHKEpdNqmRLMkoW/csFWzDIVEZnLijbKZcQxffLzTzLHRErqAbMdOb0v7sJvK507TmkXdDw=="
+    },
+    {
+      "operator_pubkey_b64": "iDRujFwyqOiKxAYgC5SVINStk5cuF27dIglRwdk5xQc=",
+      "signature_b64": "N46TTyCdeRl+OMbhe3rTmb4v+v/t/5rwA2+bIl5CkzbHjLdBZnXbfi2libTJWYhvMRRz1u432qzEZx5wZnD8AA=="
+    }
+  ]
+}
