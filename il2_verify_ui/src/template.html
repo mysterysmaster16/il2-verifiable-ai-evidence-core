@@ -149,6 +149,26 @@ Commercial licensing: mysterysmaster16@gmail.com
       font-weight: 600;
       color: var(--text);
     }
+    .pass-notice {
+      margin: 16px 0;
+      padding: 16px 18px;
+      border: 3px solid var(--err);
+      border-radius: 8px;
+      background: var(--err-bg);
+      color: var(--text);
+      text-align: left;
+    }
+    .pass-notice h3 {
+      margin: 0 0 10px;
+      color: var(--err);
+      font-size: 1.25rem;
+      font-weight: 800;
+      text-align: center;
+      letter-spacing: 0.02em;
+    }
+    .pass-notice p { margin: 0 0 10px; font-size: 0.95rem; }
+    .pass-notice ul { margin: 0 0 10px; padding-left: 20px; font-size: 0.95rem; }
+    .pass-notice .keyline { font-weight: 700; }
 
     .dropzone {
       border: 1.5px dashed var(--border);
@@ -348,6 +368,19 @@ Commercial licensing: mysterysmaster16@gmail.com
       <div class="selfcheck-banner" role="note">EVALUATION SELF-CHECK — NOT INDEPENDENTLY VERIFIED<small>This result was produced by your own run of the IL² offline verifier. It is not an independent verification by Infinite Loop Living Intelligence (IL²). Only a signed IL² certificate attests independent verification.</small></div>
       <div id="verdict-badge"></div>
       <p id="verdict-text" style="margin: 10px 0 0;"></p>
+      <p id="verdict-short" hidden style="margin: 12px 0 0; font-weight: 700; color: var(--err);">Basic verification passed. This free assessment does not confirm that the full test plan, testing parameters, product configuration, or capture conditions were independently reviewed. A signed IL² certificate requires a full scoped review performed by Infinite Loop Living Intelligence.</p>
+      <div id="verdict-pass-notice" class="pass-notice" hidden role="note">
+        <h3>FREE LOCAL ASSESSMENT — BASIC CHECK PASSED</h3>
+        <p>This result confirms that the supplied evidence package passed the basic verification checks performed by the free verifier on this device. It confirms that the selected pass/fail conditions were met for the supplied files.</p>
+        <p>This result does not establish that the complete test plan was followed, that all required testing parameters were used, that the correct product configuration generated the evidence, or that the evidence represents complete system behavior.</p>
+        <p>A full IL² assurance review requires Infinite Loop Living Intelligence to define the test scope, verify the product and configuration, run or witness the required tests under the approved parameters, review the results and limitations, and issue a signed IL² certificate for the named product, version, policy, evidence package, and review period.</p>
+        <ul>
+          <li><strong>Free verifier:</strong> checks the supplied files and selected basic conditions.</li>
+          <li><strong>Independent reviewer:</strong> may run the free verifier and confirm the package passes.</li>
+          <li><strong>Paid IL² review:</strong> your company defines and runs the proper test parameters, examines the product and configuration, reviews the evidence, and issues a signed IL² certificate.</li>
+        </ul>
+        <p class="keyline">The free verifier checks the submitted evidence package. The paid IL² review verifies how the evidence was produced and whether the declared controls were tested under the required conditions.</p>
+      </div>
       <div id="verdict-failures" class="failbox" hidden><strong>Failing checks</strong><ul id="verdict-failures-list"></ul></div>
     </section>
 
@@ -843,6 +876,8 @@ Commercial licensing: mysterysmaster16@gmail.com
         document.getElementById('verdict-text').textContent = ok
           ? 'Every step passed: signatures, hash chain, key continuity, witness receipts, and policy pack all verify from the bundle alone.'
           : 'One or more steps failed. The bundle is NOT verified. See the failing checks below.';
+        document.getElementById('verdict-short').hidden = !ok;
+        document.getElementById('verdict-pass-notice').hidden = !ok;
         var vf = document.getElementById('verdict-failures');
         var vfl = document.getElementById('verdict-failures-list');
         if (result.failures.length) {
@@ -987,6 +1022,17 @@ Commercial licensing: mysterysmaster16@gmail.com
         rows.push('<h2>Verdict: ' + (r.verdict === 'pass' ? 'BUNDLE VERIFIED' : 'BUNDLE NOT VERIFIED') + '</h2>');
         if (r.verdict !== 'pass') {
           rows.push('<h3>Failing checks</h3><ul>' + r.failures.map(function (f) { return '<li>' + h(f) + '</li>'; }).join('') + '</ul>');
+        }
+        if (r.verdict === 'pass') {
+          rows.push('<div style="border:3px solid #c00;background:#fde8e8;padding:14px 16px;margin:16px 0;"><h3 style="color:#c00;font-size:18px;text-align:center;margin:0 0 10px;">FREE LOCAL ASSESSMENT — BASIC CHECK PASSED</h3>' +
+            '<p><strong>Basic verification passed. This free assessment does not confirm that the full test plan, testing parameters, product configuration, or capture conditions were independently reviewed. A signed IL&sup2; certificate requires a full scoped review performed by Infinite Loop Living Intelligence.</strong></p>' +
+            '<p>This result confirms that the supplied evidence package passed the basic verification checks performed by the free verifier on this device. It confirms that the selected pass/fail conditions were met for the supplied files.</p>' +
+            '<p>This result does not establish that the complete test plan was followed, that all required testing parameters were used, that the correct product configuration generated the evidence, or that the evidence represents complete system behavior.</p>' +
+            '<p>A full IL&sup2; assurance review requires Infinite Loop Living Intelligence to define the test scope, verify the product and configuration, run or witness the required tests under the approved parameters, review the results and limitations, and issue a signed IL&sup2; certificate for the named product, version, policy, evidence package, and review period.</p>' +
+            '<ul><li><strong>Free verifier:</strong> checks the supplied files and selected basic conditions.</li>' +
+            '<li><strong>Independent reviewer:</strong> may run the free verifier and confirm the package passes.</li>' +
+            '<li><strong>Paid IL&sup2; review:</strong> your company defines and runs the proper test parameters, examines the product and configuration, reviews the evidence, and issues a signed IL&sup2; certificate.</li></ul>' +
+            '<p><strong>The free verifier checks the submitted evidence package. The paid IL&sup2; review verifies how the evidence was produced and whether the declared controls were tested under the required conditions.</strong></p></div>');
         }
         rows.push('<h2>Bundle integrity</h2>');
         rows.push('<p>Checkpoints: ' + (r.summary.checkpoints || 0) + ' · Leaves: ' + (r.summary.leaves || 0) +
